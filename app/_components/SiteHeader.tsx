@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MobileNav } from "./MobileNav";
+import { PUBLISHED_PAGES } from "../_lib/site";
 
 const NAV = [
   { href: "/#services", label: "事業内容" },
-  { href: "/rpo", label: "採用代行" },
-  { href: "/folia", label: "Folia" },
+  ...(PUBLISHED_PAGES.rpo ? [{ href: "/rpo", label: "採用代行" }] : []),
+  ...(PUBLISHED_PAGES.folia ? [{ href: "/folia", label: "Folia" }] : []),
   { href: "/#about", label: "会社概要" },
   { href: "/#contact", label: "お問い合わせ" },
 ];

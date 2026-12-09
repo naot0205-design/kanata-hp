@@ -14,3 +14,9 @@ export const baseOpenGraph = {
   locale: "ja_JP",
   type: "website",
 } as const;
+
+/**
+ * 下書き中のページ。false の間はヘッダー・トップからリンクしない（URL を直接開けば見られる）。
+ * 公開するときは true にし、各ページの robots（noindex）と下書きバッジを外して、sitemap.ts にも追加する。
+ */
+export const PUBLISHED_PAGES = { rpo: false, folia: false } as const;

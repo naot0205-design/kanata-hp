@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "./_components/SiteHeader";
-import { CONTACT_EMAIL, LINE_URL } from "./_lib/site";
+import { CONTACT_EMAIL, LINE_URL, PUBLISHED_PAGES } from "./_lib/site";
+import { InquiryForm } from "./_components/InquiryForm";
+import { Field, PrivacyCheck, formTheme } from "./_components/form";
+
+/** カード全体を押せるとき（リンク先があるとき）の見た目 */
+const LINKED_CARD = "relative cursor-pointer has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-400";
 
 export default function Home() {
   return (
@@ -61,7 +66,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Service 1 */}
-            <div className="group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all">
+            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.rpo ? LINKED_CARD : ""}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -74,19 +79,21 @@ export default function Home() {
               <p className="text-gray-600 leading-relaxed text-sm">
                 求人票の作成からスカウト送信、応募者対応まで。必要な業務だけを任せられる採用代行です。人事の手が足りない企業の採用を支え、コアビジネスに集中できる環境をつくります。
               </p>
-              <Link
-                href="/rpo"
-                className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-500 hover:text-blue-600"
-              >
-                詳しく見る
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
+              {PUBLISHED_PAGES.rpo && (
+                <Link
+                  href="/rpo"
+                  className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-600 group-hover:text-blue-700 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+                >
+                  詳しく見る
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              )}
             </div>
 
             {/* Service 2 */}
-            <div className="group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all">
+            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.folia ? LINKED_CARD : ""}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
@@ -96,36 +103,35 @@ export default function Home() {
               <p className="text-gray-600 leading-relaxed text-sm mt-3">
                 転職エージェント向け候補者管理システム。候補者・求人・進捗を一元管理し、エージェント業務の生産性を飛躍的に向上させるクラウドツールです。
               </p>
-              <Link
-                href="/folia"
-                className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-500 hover:text-blue-600"
-              >
-                詳しく見る
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
+              {PUBLISHED_PAGES.folia && (
+                <Link
+                  href="/folia"
+                  className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-600 group-hover:text-blue-700 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+                >
+                  詳しく見る
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              )}
             </div>
 
             {/* Service 3 */}
-            <div className="group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all">
+            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${LINKED_CARD}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">転職支援</h3>
-              <p className="text-sm text-gray-500 mb-4 leading-relaxed">
-                有料職業紹介事業
-              </p>
               <p className="text-gray-600 leading-relaxed text-sm">
-                キャリアアドバイザーが求職者の可能性を引き出し、最適なキャリアへと繋げます。単なるマッチングではなく、長期的なキャリア形成を伴走支援します。
+                キャリアの悩みや転職の不安に、面談でじっくり向き合います。目の前の転職だけでなく、長期的なキャリア形成を伴走支援します。
               </p>
               <a
                 href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-[#00843D] hover:opacity-80"
+                className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-[#00843D] group-hover:opacity-80 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
               >
                 LINEで面談を予約する
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -154,7 +160,7 @@ export default function Home() {
                   ["設立", "2026年7月"],
                   ["代表者", "土元 直・入交 拓馬"],
                   ["資本金", "500万円"],
-                  ["事業内容", "採用業務代行（RPO） / エージェント向けSaaS「Folia」の開発・提供 / 有料職業紹介事業"],
+                  ["事業内容", "採用業務代行（RPO） / エージェント向けSaaS「Folia」の開発・提供"],
                   ["所在地", "神奈川県横浜市南区新川町5-30-2"],
                   ["メールアドレス", CONTACT_EMAIL],
                 ].map(([label, value], i) => (
@@ -184,7 +190,7 @@ export default function Home() {
 
           <div className="max-w-2xl">
             <p className="text-gray-600 leading-relaxed mb-8">
-              採用支援・Foliaに関するお問い合わせは、
+              その他のお問い合わせは、
               <span className="whitespace-nowrap">以下のメールアドレスより</span>
               <span className="whitespace-nowrap">お気軽にご連絡ください。</span>
             </p>
@@ -207,7 +213,7 @@ export default function Home() {
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />,
                 title: "採用支援（RPO）",
                 desc: "採用代行・採用コンサルのご相談、お見積りはこちらから。",
-                href: "/rpo#form",
+                href: PUBLISHED_PAGES.rpo ? "/rpo#form" : "#contact-form",
                 label: "フォームから相談する",
                 iconBg: "bg-emerald-50 text-emerald-700",
                 btn: "bg-emerald-700 hover:bg-emerald-600",
@@ -216,7 +222,7 @@ export default function Home() {
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />,
                 title: "Folia",
                 desc: "デモのご依頼や、導入のお打ち合わせはこちらから。",
-                href: "/folia#form",
+                href: PUBLISHED_PAGES.folia ? "/folia#form" : "#contact-form",
                 label: "デモ・お打ち合わせを申し込む",
                 iconBg: "bg-sky-50 text-sky-700",
                 btn: "bg-sky-700 hover:bg-sky-600",
@@ -262,6 +268,49 @@ export default function Home() {
                 )}
               </div>
             ))}
+          </div>
+
+          {/* 採用代行・Folia のご相談フォーム（内容は Slack の #hp問い合わせ に届く） */}
+          <div id="contact-form" className="mt-16 scroll-mt-24">
+            <h3 className="text-xl font-bold text-gray-900 mb-2">フォームでのお問い合わせ</h3>
+            <p className="text-sm text-gray-600 leading-relaxed mb-6">
+              採用代行のご相談・お見積り、Folia のデモやお打ち合わせのお申し込みはこちらから。
+              <span className="whitespace-nowrap">担当者からご連絡します。</span>
+            </p>
+            <InquiryForm
+              kind="general"
+              color="sky"
+              className="relative max-w-2xl space-y-6 rounded-2xl border border-gray-100 bg-white p-8 md:p-10"
+            >
+              <Field color="sky" label="お問い合わせの種類" required>
+                <select name="topic" required defaultValue="" className={formTheme.sky.input}>
+                  <option value="" disabled>
+                    選択してください
+                  </option>
+                  <option>採用代行（RPO）のご相談・お見積り</option>
+                  <option>Folia のデモ・お打ち合わせ</option>
+                  <option>その他</option>
+                </select>
+              </Field>
+              <div className="grid md:grid-cols-2 gap-6">
+                <Field color="sky" label="会社名">
+                  <input type="text" name="company" maxLength={200} className={formTheme.sky.input} />
+                </Field>
+                <Field color="sky" label="お名前" required>
+                  <input type="text" name="name" required maxLength={200} className={formTheme.sky.input} />
+                </Field>
+                <Field color="sky" label="メールアドレス" required>
+                  <input type="email" name="email" required maxLength={200} className={formTheme.sky.input} />
+                </Field>
+                <Field color="sky" label="電話番号">
+                  <input type="tel" name="tel" maxLength={200} className={formTheme.sky.input} />
+                </Field>
+              </div>
+              <Field color="sky" label="お問い合わせ内容" required>
+                <textarea name="message" required rows={5} maxLength={2000} className={formTheme.sky.input} />
+              </Field>
+              <PrivacyCheck color="sky" />
+            </InquiryForm>
           </div>
         </div>
       </section>
