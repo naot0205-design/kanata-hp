@@ -34,7 +34,7 @@ const MEMBERS: Member[] = [
     role: "共同創業者 兼 代表取締役CEO",
     area: "経営・事業開発／Folia",
     initial: "土",
-    photo: "/about/tsuchimoto-2.jpg",
+    photo: "/about/tsuchimoto-3.jpg",
     bio: [
       "神奈川県横須賀市出身。大学卒業後、国内プライム上場のベッドメーカーで営業・商品企画を経験。",
       "その後、個人事業主として横浜に事務所を構え、転職支援や不動産売買・賃貸を軸に活動したのち、株式会社kanataを設立。",
@@ -64,7 +64,7 @@ const MEMBERS: Member[] = [
     role: "共同創業者",
     area: "事業ディレクション",
     initial: "髙",
-    photo: "/about/takahashi-3.jpg",
+    photo: "/about/takahashi-4.jpg",
     photoPosition: "50% 20%",
     bio: [
       "神奈川県横須賀市出身。外国語専門学校を卒業後、大手ホテルに入社し、接客・ホスピタリティの基礎を身につける。",
