@@ -293,8 +293,8 @@ export default function Home() {
                 </select>
               </Field>
               <div className="grid md:grid-cols-2 gap-6">
-                <Field color="sky" label="会社名">
-                  <input type="text" name="company" maxLength={200} className={formTheme.sky.input} />
+                <Field color="sky" label="会社名" required>
+                  <input type="text" name="company" required autoComplete="organization" maxLength={200} className={formTheme.sky.input} />
                 </Field>
                 <Field color="sky" label="お名前" required>
                   <input type="text" name="name" required maxLength={200} className={formTheme.sky.input} />
@@ -302,8 +302,8 @@ export default function Home() {
                 <Field color="sky" label="メールアドレス" required>
                   <input type="email" name="email" required maxLength={200} className={formTheme.sky.input} />
                 </Field>
-                <Field color="sky" label="電話番号">
-                  <input type="tel" name="tel" maxLength={200} className={formTheme.sky.input} />
+                <Field color="sky" label="電話番号" required>
+                  <input type="tel" name="tel" required autoComplete="tel" maxLength={200} className={formTheme.sky.input} />
                 </Field>
               </div>
               <Field color="sky" label="お問い合わせ内容" required>

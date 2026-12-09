@@ -363,8 +363,8 @@ export default function RpoPage() {
                   <option>300名以上</option>
                 </select>
               </Field>
-              <Field color={C} label="電話番号">
-                <input type="tel" name="tel" maxLength={200} className={inputClass} />
+              <Field color={C} label="電話番号" required>
+                <input type="tel" name="tel" required autoComplete="tel" maxLength={200} className={inputClass} />
               </Field>
             </div>
 

@@ -20,10 +20,10 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
     title: "HP",
     fields: [
       { name: "topic", label: "お問い合わせの種類", required: true },
-      { name: "company", label: "会社名" },
+      { name: "company", label: "会社名", required: true },
       { name: "name", label: "お名前", required: true },
       { name: "email", label: "メールアドレス", required: true },
-      { name: "tel", label: "電話番号" },
+      { name: "tel", label: "電話番号", required: true },
       { name: "message", label: "お問い合わせ内容", required: true, long: true },
     ],
   },
@@ -35,7 +35,7 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
       { name: "title", label: "役職", required: true },
       { name: "email", label: "メールアドレス", required: true },
       { name: "employees", label: "従業員数", required: true },
-      { name: "tel", label: "電話番号" },
+      { name: "tel", label: "電話番号", required: true },
       { name: "tasks", label: "依頼を検討している業務", required: true, multi: true },
       { name: "positions", label: "採用したい職種・人数" },
       { name: "start", label: "希望の開始時期" },
@@ -48,7 +48,7 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
       { name: "company", label: "会社名", required: true },
       { name: "name", label: "お名前", required: true },
       { name: "email", label: "メールアドレス", required: true },
-      { name: "tel", label: "電話番号" },
+      { name: "tel", label: "電話番号", required: true },
       { name: "seats", label: "利用を検討している人数", required: true },
       { name: "current", label: "今の候補者の管理方法", multi: true },
       { name: "schedule", label: "打ち合わせの希望日時" },
@@ -110,6 +110,13 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
     }
     if (f.name === "email" && raw && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
       return { status: "error", message: "メールアドレスの形式を確認してください。" };
+    }
+    // 電話番号は数字（全角も可）が10〜11桁あるかだけを見る。ハイフン・空白・カッコの有無は問わない
+    if (f.name === "tel" && raw) {
+      const digits = raw.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xfee0)).replace(/\D/g, "");
+      if (digits.length < 10 || digits.length > 11) {
+        return { status: "error", message: "電話番号を確認してください（市外局番から入力してください）。" };
+      }
     }
     const value = raw ? escapeSlack(raw) : "（未入力）";
     if (f.long) longTexts.push({ label: f.label, value });

@@ -480,8 +480,8 @@ export default function FoliaPage() {
               <Field color={C} label="メールアドレス" required>
                 <input type="email" name="email" required maxLength={200} className={inputClass} />
               </Field>
-              <Field color={C} label="電話番号">
-                <input type="tel" name="tel" maxLength={200} className={inputClass} />
+              <Field color={C} label="電話番号" required>
+                <input type="tel" name="tel" required autoComplete="tel" maxLength={200} className={inputClass} />
               </Field>
               <Field color={C} label="利用を検討している人数" required>
                 <select name="seats" required defaultValue="" className={inputClass}>
