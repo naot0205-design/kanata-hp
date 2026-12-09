@@ -15,18 +15,15 @@ export default function Home() {
       {/* ===== HERO ===== */}
       <section
         id="top"
-        className="relative pt-16 min-h-screen flex items-center bg-white text-[#040e55] overflow-hidden border-b border-gray-100"
+        className="relative pt-16 min-h-screen flex items-center bg-white text-[#040e55] overflow-hidden"
       >
-        {/* 背景の装飾 */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#dbeafe_0%,_transparent_60%)] opacity-80" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#eff6ff_0%,_transparent_70%)]" />
 
         <div className="relative max-w-6xl mx-auto px-6 py-24">
           <p className="text-sm tracking-[0.3em] text-blue-600 mb-6">
             Kanata Inc.
           </p>
           <h1 className="whitespace-nowrap text-[clamp(1.75rem,8.2vw,5rem)] font-bold leading-tight tracking-tight mb-8">
-            可能性の、<span className="text-blue-600">その先へ。</span>
+            可能性の、<span className="text-[#6ea8f0]">その先へ。</span>
           </h1>
           <p className="text-lg md:text-2xl text-gray-600 max-w-3xl leading-relaxed mb-12">
             <span className="inline-block">採用代行・エージェント向けSaaS・</span>
@@ -68,7 +65,7 @@ export default function Home() {
       </section>
 
       {/* ===== SERVICES ===== */}
-      <section id="services" className="py-24 bg-white">
+      <section id="services" className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-16">
             <p className="text-sm tracking-[0.3em] text-blue-500 uppercase mb-3">Services</p>
@@ -77,7 +74,7 @@ export default function Home() {
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Service 1 */}
-            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.rpo ? LINKED_CARD : ""}`}>
+            <div className={`group p-8 rounded-2xl bg-white border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.rpo ? LINKED_CARD : ""}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -104,7 +101,7 @@ export default function Home() {
             </div>
 
             {/* Service 2 */}
-            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.folia ? LINKED_CARD : ""}`}>
+            <div className={`group p-8 rounded-2xl bg-white border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.folia ? LINKED_CARD : ""}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
@@ -128,7 +125,7 @@ export default function Home() {
             </div>
 
             {/* Service 3 */}
-            <div className={`group p-8 rounded-2xl border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${LINKED_CARD}`}>
+            <div className={`group p-8 rounded-2xl bg-white border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${LINKED_CARD}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -155,7 +152,7 @@ export default function Home() {
       </section>
 
       {/* ===== ABOUT ===== */}
-      <section id="about" className="py-24 bg-gray-50">
+      <section id="about" className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-16">
             <p className="text-sm tracking-[0.3em] text-blue-500 uppercase mb-3">About</p>
@@ -183,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* ===== CONTACT ===== */}
-      <section id="contact" className="py-24 bg-white">
+      <section id="contact" className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-16">
             <p className="text-sm tracking-[0.3em] text-blue-500 uppercase mb-3">Contact</p>
@@ -240,7 +237,7 @@ export default function Home() {
                 external: true,
               },
             ].map((item) => (
-              <div key={item.title} className="flex flex-col p-8 rounded-2xl bg-gray-50 border border-gray-100">
+              <div key={item.title} className="flex flex-col p-8 rounded-2xl bg-white border border-gray-100">
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${item.iconBg}`}>
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {item.icon}
