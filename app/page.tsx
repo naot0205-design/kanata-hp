@@ -15,20 +15,20 @@ export default function Home() {
       {/* ===== HERO ===== */}
       <section
         id="top"
-        className="relative pt-16 min-h-screen flex items-center bg-gray-950 text-white overflow-hidden"
+        className="relative pt-16 min-h-screen flex items-center bg-white text-[#040e55] overflow-hidden border-b border-gray-100"
       >
         {/* 背景の装飾 */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#1e3a5f_0%,_transparent_60%)] opacity-60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#0f2027_0%,_transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#dbeafe_0%,_transparent_60%)] opacity-80" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#eff6ff_0%,_transparent_70%)]" />
 
         <div className="relative max-w-6xl mx-auto px-6 py-24">
-          <p className="text-sm tracking-[0.3em] text-blue-300 mb-6">
+          <p className="text-sm tracking-[0.3em] text-blue-600 mb-6">
             Kanata Inc.
           </p>
           <h1 className="whitespace-nowrap text-[clamp(1.75rem,8.2vw,5rem)] font-bold leading-tight tracking-tight mb-8">
-            可能性の、<span className="text-blue-400">その先へ。</span>
+            可能性の、<span className="text-blue-600">その先へ。</span>
           </h1>
-          <p className="text-lg md:text-2xl text-gray-300 max-w-3xl leading-relaxed mb-12">
+          <p className="text-lg md:text-2xl text-gray-600 max-w-3xl leading-relaxed mb-12">
             <span className="inline-block">採用代行・エージェント向けSaaS・</span>
             <span className="inline-block">転職支援を通じて、</span>
             <br className="hidden md:block" />
@@ -38,7 +38,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-4">
             <a
               href="#services"
-              className="inline-flex items-center gap-2 bg-blue-500 hover:bg-blue-400 text-white px-8 py-3 rounded-full font-medium transition-colors"
+              className="inline-flex items-center gap-2 bg-[#040e55] hover:bg-blue-800 text-white px-8 py-3 rounded-full font-medium transition-colors"
             >
               事業内容を見る
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -47,18 +47,18 @@ export default function Home() {
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 border border-white/30 hover:border-white/60 text-white px-8 py-3 rounded-full font-medium transition-colors"
+              className="inline-flex items-center gap-2 border border-[#040e55]/30 hover:border-[#040e55] text-[#040e55] px-8 py-3 rounded-full font-medium transition-colors"
             >
               お問い合わせ
             </a>
           </div>
           <Link
             href="/about"
-            className="group mt-8 inline-flex items-center gap-3 text-white/80 hover:text-white transition-colors"
+            className="group mt-8 inline-flex items-center gap-3 text-[#040e55]/80 hover:text-[#040e55] transition-colors"
           >
             <span className="tracking-[0.2em]">About us</span>
-            <span className="text-sm text-white/60 group-hover:text-white/90">私たちについて</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 group-hover:border-white/70 transition-colors">
+            <span className="text-sm text-gray-500 group-hover:text-gray-700">私たちについて</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#040e55]/30 group-hover:border-[#040e55] transition-colors">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
