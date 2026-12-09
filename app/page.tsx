@@ -1,27 +1,10 @@
-import Image from "next/image";
+import Link from "next/link";
+import { SiteHeader, SiteFooter } from "./_components/SiteHeader";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
-      {/* ===== HEADER ===== */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between overflow-visible">
-          <a href="#top">
-            <Image
-              src="/kanata-logo-horizontal.png"
-              alt="株式会社kanata"
-              width={1536}
-              height={1024}
-              className="h-10 w-auto object-contain"
-            />
-          </a>
-          <nav className="hidden md:flex items-center gap-8 text-sm text-gray-600">
-            <a href="#services" className="hover:text-gray-900 transition-colors">事業内容</a>
-            <a href="#about" className="hover:text-gray-900 transition-colors">会社概要</a>
-            <a href="#contact" className="hover:text-gray-900 transition-colors">お問い合わせ</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* ===== HERO ===== */}
       <section
@@ -102,8 +85,17 @@ export default function Home() {
                 Recruitment Process Outsourcing
               </p>
               <p className="text-gray-600 leading-relaxed text-sm">
-                採用戦略の立案から候補者対応・面接調整まで、採用業務をまるごと代行。企業の採用力を最大化し、コアビジネスに集中できる環境を作ります。
+                求人票の作成からスカウト送信、応募者対応まで。必要な業務だけを任せられる採用代行です。人事の手が足りない企業の採用を支え、コアビジネスに集中できる環境をつくります。
               </p>
+              <Link
+                href="/rpo"
+                className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-500 hover:text-blue-600"
+              >
+                詳しく見る
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
 
             {/* Service 3 */}
@@ -199,6 +191,7 @@ export default function Home() {
                   ),
                   title: "採用支援",
                   desc: "RPOや採用コンサルのご相談・お見積りはこちら",
+                  href: "/rpo#form",
                 },
                 {
                   icon: (
@@ -207,7 +200,7 @@ export default function Home() {
                   title: "Folia",
                   desc: "デモ・資料請求・導入のご相談はこちら",
                 },
-              ].map((item, i) => (
+              ].map((item: { icon: React.ReactNode; title: string; desc: string; href?: string }, i) => (
                 <div key={i} className="p-6 rounded-xl bg-gray-50 border border-gray-100">
                   <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
                     <svg className="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -216,6 +209,11 @@ export default function Home() {
                   </div>
                   <h4 className="font-bold text-gray-900 mb-1">{item.title}</h4>
                   <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                  {item.href && (
+                    <Link href={item.href} className="inline-block mt-3 text-xs font-medium text-blue-500 hover:text-blue-600">
+                      フォームから相談する →
+                    </Link>
+                  )}
                 </div>
               ))}
             </div>
@@ -223,24 +221,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== FOOTER ===== */}
-      <footer className="bg-gray-950 text-gray-400 py-10">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <Image
-              src="/kanata-logo-horizontal.png"
-              alt="株式会社kanata"
-              width={1536}
-              height={1024}
-              className="h-10 w-auto object-contain brightness-0 invert"
-            />
-          <p className="text-xs">© 2026 株式会社kanata. All rights reserved.</p>
-          <nav className="flex gap-6 text-xs">
-            <a href="#services" className="hover:text-white transition-colors">事業内容</a>
-            <a href="#about" className="hover:text-white transition-colors">会社概要</a>
-            <a href="#contact" className="hover:text-white transition-colors">お問い合わせ</a>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
