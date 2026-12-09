@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import { SITE_URL, baseOpenGraph } from "./_lib/site";
 
 export const metadata: Metadata = {
-  title: "株式会社kanata | 人材紹介・採用支援・採用SaaS",
+  // 各ページの canonical・OGP の URL を相対パスで書けるようにする
+  metadataBase: new URL(SITE_URL),
+  title: "株式会社kanata | 採用代行・エージェント向けSaaS・転職支援",
   description:
-    "株式会社kanataは、有料職業紹介事業・採用業務代行（RPO）・採用管理SaaS「Folia」を提供する人材・採用支援会社です。",
+    "株式会社kanataは、採用業務代行（RPO）・エージェント向けSaaS「Folia」・有料職業紹介事業を手がける人材・採用支援会社です。",
   openGraph: {
     title: "株式会社kanata",
-    description: "可能性の、その先へ。転職支援・採用代行・採用SaaSで、企業と個人を次のフェーズへ。",
-    url: "https://kanata.careers",
-    siteName: "株式会社kanata",
-    locale: "ja_JP",
-    type: "website",
+    description: "可能性の、その先へ。採用代行・エージェント向けSaaS・転職支援で、企業と個人を次のフェーズへ。",
+    url: "/",
+    ...baseOpenGraph,
   },
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({

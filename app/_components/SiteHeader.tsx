@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { MobileNav } from "./MobileNav";
 
 const NAV = [
   { href: "/#services", label: "事業内容" },
   { href: "/rpo", label: "採用代行" },
+  { href: "/folia", label: "Folia" },
   { href: "/#about", label: "会社概要" },
   { href: "/#contact", label: "お問い合わせ" },
 ];
@@ -16,8 +18,8 @@ export function SiteHeader() {
           <Image
             src="/kanata-logo-horizontal.png"
             alt="株式会社kanata"
-            width={1536}
-            height={1024}
+            width={1133}
+            height={342}
             className="h-10 w-auto object-contain"
           />
         </Link>
@@ -28,6 +30,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <MobileNav items={NAV} />
       </div>
     </header>
   );
@@ -40,13 +43,13 @@ export function SiteFooter() {
         <Image
           src="/kanata-logo-horizontal.png"
           alt="株式会社kanata"
-          width={1536}
-          height={1024}
+          width={1133}
+          height={342}
           className="h-10 w-auto object-contain brightness-0 invert"
         />
         <p className="text-xs">© 2026 株式会社kanata. All rights reserved.</p>
-        <nav className="flex gap-6 text-xs">
-          {NAV.map((item) => (
+        <nav className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs">
+          {[...NAV, { href: "/privacy", label: "プライバシーポリシー" }].map((item) => (
             <Link key={item.href} href={item.href} className="hover:text-white transition-colors">
               {item.label}
             </Link>

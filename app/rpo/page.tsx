@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../_components/SiteHeader";
+import { CheckboxGroup, Field, PrivacyCheck, formTheme } from "../_components/form";
+import { InquiryForm } from "../_components/InquiryForm";
+import { CONTACT_EMAIL, baseOpenGraph } from "../_lib/site";
 
 // 下書き中は検索エンジンに載せない。公開時に robots を外す。
 export const metadata: Metadata = {
@@ -7,6 +10,13 @@ export const metadata: Metadata = {
   description:
     "横浜の株式会社kanataの採用代行（RPO）。求人票の作成、媒体運用、スカウト送信、応募者対応まで、1つの業務からお任せいただけます。首都圏中心、オンラインで全国に対応します。",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/rpo" },
+  openGraph: {
+    ...baseOpenGraph,
+    title: "採用代行（RPO）｜株式会社kanata",
+    description: "求人票の作成から媒体運用、スカウト送信、応募者対応まで。人事の手が足りない企業の採用業務を、必要な分だけお引き受けします。",
+    url: "/rpo",
+  },
 };
 
 /** 未決の項目。黄色く表示して、埋め忘れに気づけるようにする */
@@ -21,7 +31,7 @@ function Tbd({ children }: { children: React.ReactNode }) {
 function SectionTitle({ en, ja }: { en: string; ja: string }) {
   return (
     <div className="mb-12">
-      <p className="text-sm tracking-[0.3em] text-blue-500 uppercase mb-3">{en}</p>
+      <p className="text-sm tracking-[0.3em] text-emerald-700 uppercase mb-3">{en}</p>
       <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{ja}</h2>
     </div>
   );
@@ -32,7 +42,7 @@ function CtaButton({ dark = false }: { dark?: boolean }) {
     <a
       href="#form"
       className={`inline-flex items-center gap-2 px-8 py-3 rounded-full font-medium transition-colors ${
-        dark ? "bg-blue-500 hover:bg-blue-400 text-white" : "bg-gray-900 hover:bg-gray-800 text-white"
+        dark ? "bg-emerald-700 hover:bg-emerald-600 text-white" : "bg-gray-900 hover:bg-gray-800 text-white"
       }`}
     >
       まずは相談する
@@ -114,34 +124,8 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
 
 const TASK_OPTIONS = ["求人票", "媒体運用", "スカウト", "応募者対応・日程調整", "書類選考", "その他"];
 
-const inputClass =
-  "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100";
-
-function Field({
-  label,
-  required,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block">
-      <span className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
-        {label}
-        <span
-          className={`rounded px-1.5 py-0.5 text-[10px] ${
-            required ? "bg-blue-500 text-white" : "bg-gray-200 text-gray-600"
-          }`}
-        >
-          {required ? "必須" : "任意"}
-        </span>
-      </span>
-      {children}
-    </label>
-  );
-}
+const C = "emerald" as const;
+const inputClass = formTheme[C].input;
 
 export default function RpoPage() {
   return (
@@ -154,19 +138,18 @@ export default function RpoPage() {
       </div>
 
       {/* ===== 1. ファーストビュー ===== */}
-      <section className="relative pt-16 bg-gray-950 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#1e3a5f_0%,_transparent_60%)] opacity-60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#0f2027_0%,_transparent_70%)]" />
+      <section className="relative pt-16 bg-emerald-50 text-gray-900 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#a7f3d0_0%,_transparent_60%)] opacity-60" />
         <div className="relative max-w-6xl mx-auto px-6 py-24 md:py-32">
-          <p className="text-sm tracking-[0.3em] text-blue-300 mb-6">
+          <p className="text-sm tracking-[0.3em] text-emerald-700 mb-6">
             採用代行（RPO） / Recruitment Process Outsourcing
           </p>
           <h1 className="text-4xl md:text-6xl font-bold leading-tight tracking-tight mb-8">
             採用の「手が回らない」を、
             <br />
-            <span className="text-blue-400">必要な分だけ任せる。</span>
+            <span className="text-emerald-700">必要な分だけ任せる。</span>
           </h1>
-          <p className="text-base md:text-lg text-gray-300 max-w-2xl leading-relaxed mb-10">
+          <p className="text-base md:text-lg text-gray-600 max-w-2xl leading-relaxed mb-10">
             求人票の作成から、媒体運用、スカウト送信、応募者対応まで。人事の手が足りない企業に代わって、採用業務をお引き受けします。最短2週間で稼働を始められます。
           </p>
           <CtaButton dark />
@@ -181,9 +164,9 @@ export default function RpoPage() {
             {PAINS.map((pain) => (
               <li
                 key={pain}
-                className="flex gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-6 text-gray-700 leading-relaxed"
+                className="flex gap-4 rounded-2xl border border-gray-100 bg-emerald-50/60 p-6 text-gray-700 leading-relaxed"
               >
-                <svg className="mt-0.5 h-5 w-5 flex-none text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="mt-0.5 h-5 w-5 flex-none text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 {pain}
@@ -191,19 +174,19 @@ export default function RpoPage() {
             ))}
           </ul>
           <p className="mt-10 text-center text-lg font-bold text-gray-900">
-            その採用業務、<span className="text-blue-500">kanata</span>にお任せください。
+            その採用業務、<span className="text-emerald-700">kanata</span>にお任せください。
           </p>
         </div>
       </section>
 
       {/* ===== 3. 選ばれる理由 ===== */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-24 bg-emerald-50/60">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Strengths" ja="kanataが選ばれる理由" />
           <div className="grid md:grid-cols-3 gap-8">
             {REASONS.map((r, i) => (
               <div key={r.title} className="rounded-2xl border border-gray-100 bg-white p-8">
-                <p className="mb-4 text-3xl font-bold text-blue-500">0{i + 1}</p>
+                <p className="mb-4 text-3xl font-bold text-emerald-700">0{i + 1}</p>
                 <h3 className="mb-3 text-lg font-bold text-gray-900">{r.title}</h3>
                 <p className="text-sm leading-relaxed text-gray-600">{r.body}</p>
               </div>
@@ -228,14 +211,14 @@ export default function RpoPage() {
       </section>
 
       {/* ===== 5. サービス内容 ===== */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-24 bg-emerald-50/60">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Services" ja="サービス内容" />
-          <div className="grid md:grid-cols-5 gap-4 mb-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
             {MAIN_SERVICES.map((s) => (
               <div
                 key={s}
-                className="rounded-2xl border border-blue-100 bg-white p-6 text-center text-sm font-bold text-gray-900"
+                className="rounded-2xl border border-emerald-100 bg-white p-6 text-center text-sm font-bold text-gray-900"
               >
                 {s}
               </div>
@@ -258,7 +241,7 @@ export default function RpoPage() {
                   <li key={s}>・{s}</li>
                 ))}
               </ul>
-              <p className="mt-4 text-xs text-gray-400">
+              <p className="mt-4 text-xs text-gray-500">
                 採用の最終的なご判断は、貴社にお任せしています。
               </p>
             </div>
@@ -274,10 +257,10 @@ export default function RpoPage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Flow" ja="導入の流れ" />
-          <ol className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-10">
+          <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
             {STEPS.map((step, i) => (
-              <li key={step} className="rounded-2xl bg-gray-50 p-5 text-center">
-                <p className="mb-2 text-xs font-bold text-blue-500">STEP {i + 1}</p>
+              <li key={step} className="rounded-2xl bg-emerald-50/60 p-5 text-center">
+                <p className="mb-2 text-xs font-bold text-emerald-700">STEP {i + 1}</p>
                 <p className="text-sm font-bold text-gray-900">{step}</p>
               </li>
             ))}
@@ -293,7 +276,7 @@ export default function RpoPage() {
       </section>
 
       {/* ===== 7. 料金 ===== */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-24 bg-emerald-50/60">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Price" ja="料金" />
           <div className="max-w-3xl rounded-2xl border border-gray-100 bg-white p-8 md:p-10">
@@ -336,10 +319,10 @@ export default function RpoPage() {
               <details key={f.q} className="group py-6">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-gray-900">
                   <span>
-                    <span className="mr-2 text-blue-500">Q.</span>
+                    <span className="mr-2 text-emerald-700">Q.</span>
                     {f.q}
                   </span>
-                  <span className="text-gray-400 transition-transform group-open:rotate-45">＋</span>
+                  <span aria-hidden="true" className="text-gray-500 transition-transform group-open:rotate-45">＋</span>
                 </summary>
                 <p className="mt-4 text-sm leading-relaxed text-gray-600">{f.a}</p>
               </details>
@@ -349,29 +332,28 @@ export default function RpoPage() {
       </section>
 
       {/* ===== 9. お問い合わせフォーム ===== */}
-      <section id="form" className="py-24 bg-gray-50 scroll-mt-16">
+      <section id="form" className="py-24 bg-emerald-50/60 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Contact" ja="お問い合わせ" />
           <p className="mb-10 max-w-2xl leading-relaxed text-gray-600">
             採用のお悩みや、任せたい業務についてお気軽にご相談ください。内容を確認のうえ、担当者からご連絡します。
           </p>
 
-          {/* 送信先・自動返信・迷惑送信対策が未決のため、送信機能は未実装 */}
-          <form className="max-w-2xl space-y-6 rounded-2xl border border-gray-100 bg-white p-8 md:p-10">
+          <InquiryForm kind="rpo" color={C} className="relative max-w-2xl space-y-6 rounded-2xl border border-gray-100 bg-white p-8 md:p-10">
             <div className="grid md:grid-cols-2 gap-6">
-              <Field label="会社名" required>
-                <input type="text" name="company" required className={inputClass} />
+              <Field color={C} label="会社名" required>
+                <input type="text" name="company" required maxLength={200} className={inputClass} />
               </Field>
-              <Field label="お名前" required>
-                <input type="text" name="name" required className={inputClass} />
+              <Field color={C} label="お名前" required>
+                <input type="text" name="name" required maxLength={200} className={inputClass} />
               </Field>
-              <Field label="役職" required>
-                <input type="text" name="title" required className={inputClass} />
+              <Field color={C} label="役職" required>
+                <input type="text" name="title" required maxLength={200} className={inputClass} />
               </Field>
-              <Field label="メールアドレス" required>
-                <input type="email" name="email" required className={inputClass} />
+              <Field color={C} label="メールアドレス" required>
+                <input type="email" name="email" required maxLength={200} className={inputClass} />
               </Field>
-              <Field label="従業員数" required>
+              <Field color={C} label="従業員数" required>
                 <select name="employees" required defaultValue="" className={inputClass}>
                   <option value="" disabled>
                     選択してください
@@ -381,63 +363,34 @@ export default function RpoPage() {
                   <option>300名以上</option>
                 </select>
               </Field>
-              <Field label="電話番号">
-                <input type="tel" name="tel" className={inputClass} />
+              <Field color={C} label="電話番号">
+                <input type="tel" name="tel" maxLength={200} className={inputClass} />
               </Field>
             </div>
 
-            <fieldset>
-              <legend className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
-                依頼を検討している業務
-                <span className="rounded bg-blue-500 px-1.5 py-0.5 text-[10px] text-white">必須</span>
-                <span className="text-xs text-gray-400">（複数選択可）</span>
-              </legend>
-              <div className="flex flex-wrap gap-3">
-                {TASK_OPTIONS.map((t) => (
-                  <label
-                    key={t}
-                    className="flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-sm text-gray-700"
-                  >
-                    <input type="checkbox" name="tasks" value={t} className="accent-blue-500" />
-                    {t}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <CheckboxGroup legend="依頼を検討している業務" name="tasks" options={TASK_OPTIONS} required color={C} />
 
             <div className="grid md:grid-cols-2 gap-6">
-              <Field label="採用したい職種・人数">
-                <input type="text" name="positions" className={inputClass} />
+              <Field color={C} label="採用したい職種・人数">
+                <input type="text" name="positions" maxLength={200} className={inputClass} />
               </Field>
-              <Field label="希望の開始時期">
-                <input type="text" name="start" placeholder="例：2027年4月ごろ" className={inputClass} />
+              <Field color={C} label="希望の開始時期">
+                <input type="text" name="start" placeholder="例：2027年4月ごろ" maxLength={200} className={inputClass} />
               </Field>
             </div>
 
-            <Field label="ご相談内容" required>
-              <textarea name="message" required rows={5} className={inputClass} />
+            <Field color={C} label="ご相談内容" required>
+              <textarea name="message" required rows={5} maxLength={2000} className={inputClass} />
             </Field>
 
-            <label className="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" name="privacy" required className="accent-blue-500" />
-              <span>
-                <Tbd>プライバシーポリシー（ページ未作成）</Tbd>に同意する
-              </span>
-            </label>
+            <PrivacyCheck color={C} />
 
-            <button
-              type="button"
-              disabled
-              className="w-full cursor-not-allowed rounded-full bg-gray-300 px-8 py-4 font-medium text-white"
-            >
-              送信する（送信機能は準備中）
-            </button>
-          </form>
+          </InquiryForm>
 
           <p className="mt-6 text-sm text-gray-500">
             メールでのお問い合わせ：
-            <a href="mailto:info@kanata.careers" className="text-blue-500 hover:underline">
-              info@kanata.careers
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-emerald-700 hover:underline">
+              {CONTACT_EMAIL}
             </a>
           </p>
         </div>

@@ -1,0 +1,16 @@
+// サイト全体で使う連絡先。変わったときはここだけ直せばよいようにまとめている
+
+export const SITE_URL = "https://kanata.careers";
+export const CONTACT_EMAIL = "info@kanata.careers";
+/** 公式LINE（転職相談の面談予約） */
+export const LINE_URL = "https://lin.ee/Wkof5pA";
+
+/**
+ * SNS で共有したときの表示（OGP）の共通部分。
+ * ページ側で openGraph を書くと親の設定は引き継がれず置き換わるため、各ページでこれを広げて使う。
+ */
+export const baseOpenGraph = {
+  siteName: "株式会社kanata",
+  locale: "ja_JP",
+  type: "website",
+} as const;
