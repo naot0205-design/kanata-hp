@@ -52,6 +52,18 @@ export default function Home() {
               お問い合わせ
             </a>
           </div>
+          <Link
+            href="/about"
+            className="group mt-8 inline-flex items-center gap-3 text-white/80 hover:text-white transition-colors"
+          >
+            <span className="tracking-[0.2em]">About us</span>
+            <span className="text-sm text-white/60 group-hover:text-white/90">私たちについて</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 group-hover:border-white/70 transition-colors">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </Link>
         </div>
       </section>
 
