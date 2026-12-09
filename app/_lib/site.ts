@@ -19,4 +19,16 @@ export const baseOpenGraph = {
  * 下書き中のページ。false の間はヘッダー・トップからリンクしない（URL を直接開けば見られる）。
  * 公開するときは true にし、各ページの robots（noindex）と下書きバッジを外して、sitemap.ts にも追加する。
  */
-export const PUBLISHED_PAGES = { rpo: true, folia: true } as const;
+export const PUBLISHED_PAGES = { rpo: true, folia: true, about: true } as const;
+
+/** 会社概要の表（トップと「私たちについて」で共通） */
+export const COMPANY_PROFILE: [label: string, value: string][] = [
+  ["商号", "株式会社kanata"],
+  ["英文商号", "Kanata Inc."],
+  ["設立", "2026年7月"],
+  ["代表者", "代表取締役CEO 土元 直"],
+  ["資本金", "500万円"],
+  ["事業内容", "採用業務代行（RPO） / エージェント向けSaaS「Folia」の開発・提供"],
+  ["所在地", "神奈川県横浜市南区新川町5-30-2"],
+  ["メールアドレス", CONTACT_EMAIL],
+];

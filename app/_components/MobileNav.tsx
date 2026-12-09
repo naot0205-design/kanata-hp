@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { NavItem } from "./SiteHeader";
 
 /** スマホ用のメニュー（md 未満で表示）。リンクを押したら閉じる */
-export function MobileNav({ items }: { items: { href: string; label: string }[] }) {
+export function MobileNav({ items }: { items: NavItem[] }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="md:hidden">
@@ -32,10 +33,25 @@ export function MobileNav({ items }: { items: { href: string; label: string }[] 
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-gray-50 py-4 text-base text-gray-800 last:border-0"
+                  className="block border-b border-gray-50 py-4 text-base text-[#040e55] last:border-0"
                 >
                   {item.label}
                 </Link>
+                {item.children && (
+                  <ul className="border-b border-gray-50 pb-2 pl-4">
+                    {item.children.map((c) => (
+                      <li key={c.href}>
+                        <Link
+                          href={c.href}
+                          onClick={() => setOpen(false)}
+                          className="block py-2.5 text-sm text-[#040e55]/80"
+                        >
+                          └ {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

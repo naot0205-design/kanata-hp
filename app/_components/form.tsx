@@ -23,7 +23,7 @@ export type FormColor = keyof typeof formTheme;
 function Badge({ required, color }: { required?: boolean; color: FormColor }) {
   return (
     <span
-      className={`rounded px-1.5 py-0.5 text-[10px] ${required ? formTheme[color].badge : "bg-gray-200 text-gray-600"}`}
+      className={`shrink-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] ${required ? formTheme[color].badge : "bg-gray-200 text-gray-600"}`}
     >
       {required ? "必須" : "任意"}
     </span>
@@ -52,6 +52,32 @@ export function Field({
   );
 }
 
+/** 複数の入力欄を1つの見出しでまとめる（例：希望日時の第1〜第3希望） */
+export function FieldGroup({
+  legend,
+  note,
+  required,
+  color,
+  children,
+}: {
+  legend: string;
+  note?: string;
+  required?: boolean;
+  color: FormColor;
+  children: React.ReactNode;
+}) {
+  return (
+    <fieldset>
+      <legend className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-gray-700">
+        {legend}
+        <Badge required={required} color={color} />
+        {note && <span className="text-xs text-gray-500">{note}</span>}
+      </legend>
+      <div className="space-y-3">{children}</div>
+    </fieldset>
+  );
+}
+
 export function CheckboxGroup({
   legend,
   name,
@@ -67,7 +93,7 @@ export function CheckboxGroup({
 }) {
   return (
     <fieldset>
-      <legend className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
+      <legend className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-gray-700">
         {legend}
         <Badge required={required} color={color} />
         <span className="text-xs text-gray-500">（複数選択可）</span>

@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteHeader, SiteFooter } from "../_components/SiteHeader";
-import { CheckboxGroup, Field, PrivacyCheck, formTheme } from "../_components/form";
+import { CheckboxGroup, Field, FieldGroup, PrivacyCheck, formTheme } from "../_components/form";
 import { InquiryForm } from "../_components/InquiryForm";
 import { CONTACT_EMAIL, baseOpenGraph } from "../_lib/site";
 
-// 下書き中は検索エンジンに載せない。公開時に robots を外す。
 export const metadata: Metadata = {
   title: "Folia｜転職エージェントのための候補者管理｜株式会社kanata",
   description:
     "Folia は、面談を録音するだけで議事録から履歴書・職務経歴書・推薦文まで下書きする、転職エージェントのための候補者管理ツールです。中小・ひとりCAに、ちょうどいい。",
-  robots: { index: false, follow: false },
   alternates: { canonical: "/folia" },
   openGraph: {
     ...baseOpenGraph,
@@ -111,6 +109,13 @@ const PLANS = [
   { label: "年額なら", value: "2", unit: "ヶ月分お得", note: "年間契約で実質10ヶ月分。", highlight: false },
 ];
 
+/** 打ち合わせの希望日時（第1〜第3希望） */
+const SCHEDULE_SLOTS = [
+  { name: "schedule1", label: "第1希望", placeholder: "例：12月15日 14:00〜" },
+  { name: "schedule2", label: "第2希望", placeholder: "例：12月16日 10:00〜" },
+  { name: "schedule3", label: "第3希望", placeholder: "例：12月17日 午後ならいつでも" },
+];
+
 const STEPS = ["申し込み", "アカウント発行", "面談を録音 or 入力", "書類が完成・管理開始"];
 
 const COMPARE = [
@@ -123,11 +128,6 @@ export default function FoliaPage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <SiteHeader />
-
-      {/* 下書き表示（公開時に削除） */}
-      <div className="fixed bottom-4 left-4 z-50 rounded-full bg-amber-500 px-4 py-2 text-xs font-bold text-white shadow-lg">
-        下書き：Folia LP
-      </div>
 
       {/* ===== ファーストビュー ===== */}
       <section className="relative pt-16 bg-sky-50 text-gray-900 overflow-hidden">
@@ -144,7 +144,9 @@ export default function FoliaPage() {
               </span>
             </h1>
             <p className="max-w-2xl text-base md:text-lg text-gray-600 leading-relaxed mb-10">
-              転職エージェントのための、候補者管理プラットフォーム。面談を録音するだけで、議事録から履歴書・職務経歴書・推薦文まで下書きします。
+              転職エージェントのための、候補者管理プラットフォーム。
+              <br />
+              面談を録音するだけで、議事録から履歴書・職務経歴書・推薦文まで下書きします。
             </p>
             <CtaButton dark />
             <p className="mt-4 text-xs text-gray-500">14日間の無料トライアルをご用意しています。</p>
@@ -299,7 +301,7 @@ export default function FoliaPage() {
               <Check>フォームからそのまま候補者情報を取り込み</Check>
             </ul>
             <div className="mx-auto w-full max-w-[260px]">
-              <Shot src="/folia/shot-share.png" alt="候補者専用の共有ページ。選考状況と面接案内が表示されている" w={720} h={1372} />
+              <Shot src="/folia/shot-share.png" alt="候補者専用の共有ページ。選考状況と面接案内が表示されている" w={720} h={1581} />
             </div>
           </div>
         </div>
@@ -498,15 +500,20 @@ export default function FoliaPage() {
 
             <CheckboxGroup legend="今の候補者の管理方法" name="current" options={CURRENT_TOOLS} color={C} />
 
-            <Field color={C} label="打ち合わせの希望日時">
-              <input
-                type="text"
-                name="schedule"
-                maxLength={200}
-                placeholder="例：平日の午後／12月15日〜19日のいずれか"
-                className={inputClass}
-              />
-            </Field>
+            <FieldGroup color={C} legend="打ち合わせの希望日時" note="（3候補ほどご記入ください）">
+              {SCHEDULE_SLOTS.map((s) => (
+                <label key={s.name} className="flex items-center gap-3">
+                  <span className="w-16 shrink-0 text-sm text-gray-600">{s.label}</span>
+                  <input
+                    type="text"
+                    name={s.name}
+                    maxLength={200}
+                    placeholder={s.placeholder}
+                    className={inputClass}
+                  />
+                </label>
+              ))}
+            </FieldGroup>
 
             <Field color={C} label="ご質問・ご相談内容">
               <textarea name="message" rows={5} maxLength={2000} className={inputClass} />

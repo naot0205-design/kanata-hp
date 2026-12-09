@@ -1,15 +1,15 @@
+import Image from "next/image";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader, SiteFooter } from "../_components/SiteHeader";
 import { CheckboxGroup, Field, PrivacyCheck, formTheme } from "../_components/form";
 import { InquiryForm } from "../_components/InquiryForm";
 import { CONTACT_EMAIL, baseOpenGraph } from "../_lib/site";
 
-// 下書き中は検索エンジンに載せない。公開時に robots を外す。
 export const metadata: Metadata = {
   title: "採用代行（RPO）・スカウト代行｜中小企業の採用を支援｜株式会社kanata（横浜）",
   description:
     "横浜の株式会社kanataの採用代行（RPO）。求人票の作成、媒体運用、スカウト送信、応募者対応まで、1つの業務からお任せいただけます。首都圏中心、オンラインで全国に対応します。",
-  robots: { index: false, follow: false },
   alternates: { canonical: "/rpo" },
   openGraph: {
     ...baseOpenGraph,
@@ -18,15 +18,6 @@ export const metadata: Metadata = {
     url: "/rpo",
   },
 };
-
-/** 未決の項目。黄色く表示して、埋め忘れに気づけるようにする */
-function Tbd({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-block rounded bg-amber-100 px-1.5 text-amber-800 font-medium">
-      ［{children}］
-    </span>
-  );
-}
 
 function SectionTitle({ en, ja }: { en: string; ja: string }) {
   return (
@@ -66,8 +57,8 @@ const REASONS = [
     body: "kanataは転職支援事業も手がけています。求職者が何を見て応募し、何をきっかけに辞退するのか。その知見を、求人票やスカウトの文面づくりに活かします。",
   },
   {
-    title: "代表が直接担当。小さく、すぐに始められます",
-    body: "共同代表が担当者として直接やりとりし、ご要望をすばやく反映します。1つの業務からご依頼いただけ、最短2週間で稼働を始められます。",
+    title: "創業メンバーが直接担当。小さく、すぐに始められます",
+    body: "共同創業者が担当者として直接やりとりし、ご要望をすばやく反映します。1つの業務からご依頼いただけ、最短2週間で稼働を始められます。",
   },
   {
     title: "IT・Web、営業職、サービス職の採用を中心に支援",
@@ -115,8 +106,23 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
     q: "応募者の個人情報や社内の情報は、どのように扱いますか？",
     a: (
       <>
-        ご契約時に秘密保持契約を結びます。また、社内ルールにもとづいて情報を管理します。
-        <Tbd>社内ルールの具体的な内容</Tbd>
+        ご契約時に秘密保持契約を結びます。そのうえで、次の決まりで情報を管理しています。
+        <span className="mt-2 block">
+          ・応募者の情報を見られるのは、貴社を担当するメンバーだけに限ります。
+          <br />
+          ・貴社の採用管理システムや媒体の管理画面、弊社が管理するクラウドの中だけで扱い、個人のパソコンやスマートフォンには保存しません。
+          <br />
+          ・使うツールには、2段階認証などの安全対策を設定します。
+          <br />
+          ・ご契約の終了後は、お預かりした情報を返却または削除します。
+        </span>
+        <span className="mt-2 block">
+          個人情報の扱い全体は、
+          <Link href="/privacy" className="underline hover:text-emerald-700">
+            プライバシーポリシー
+          </Link>
+          に沿って行います。
+        </span>
       </>
     ),
   },
@@ -131,11 +137,6 @@ export default function RpoPage() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <SiteHeader />
-
-      {/* 下書き表示（公開時に削除） */}
-      <div className="fixed bottom-4 left-4 z-50 rounded-full bg-amber-500 px-4 py-2 text-xs font-bold text-white shadow-lg">
-        下書き：黄色の［ ］は未決事項
-      </div>
 
       {/* ===== 1. ファーストビュー ===== */}
       <section className="relative pt-16 bg-emerald-50 text-gray-900 overflow-hidden">
@@ -199,13 +200,22 @@ export default function RpoPage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Member" ja="担当者紹介" />
-          <div className="max-w-3xl rounded-2xl border border-gray-100 p-8 md:p-10">
-            <p className="text-sm text-gray-500 mb-1">共同代表 / 採用代行 担当</p>
-            <p className="text-2xl font-bold text-gray-900 mb-6">入交 拓馬</p>
-            <p className="text-sm leading-relaxed text-gray-600">
-              前職では、<Tbd>前職の業務内容（入交さんが最終確認）</Tbd>
-              に携わる。その後、株式会社kanataを共同で設立し、採用代行事業を担当。
-            </p>
+          <div className="max-w-4xl rounded-2xl border border-gray-100 p-8 md:grid md:grid-cols-[200px_1fr] md:gap-10 md:p-10">
+            <div className="relative mb-6 aspect-square w-40 overflow-hidden rounded-xl md:mb-0 md:w-full">
+              <Image src="/about/irimajiri.webp" alt="入交 拓馬" fill sizes="(min-width: 768px) 200px, 160px" className="object-cover" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-500 mb-1">共同創業者 兼 取締役COO / 採用コンサルタント</p>
+              <p className="text-2xl font-bold text-gray-900 mb-6">入交 拓馬</p>
+              <div className="space-y-3 text-sm leading-relaxed text-gray-600">
+                <p>神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、給食の現場を経験。</p>
+                <p>
+                  その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業を経験。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業に携わる。
+                </p>
+                <p>現場・人材紹介・SaaSと幅広い経験を活かし、株式会社kanataを共同創業。採用代行事業を担当。</p>
+                <p className="font-medium text-gray-800">「人材紹介や採用代行の経験を活かして企業と候補者の架け橋になります。」</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -268,8 +278,7 @@ export default function RpoPage() {
           <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-gray-600">
             <p>お問い合わせから最短2週間で稼働を始められます（貴社の状況によって変わります）。</p>
             <p>
-              稼働中は、応募数・面接数・辞退数などを<Tbd>週次 or 月次</Tbd>
-              のレポートで共有するほか、Slack・Chatworkなど貴社がお使いのチャットツールで随時ご連絡します。
+              稼働中は、応募数・面接数・辞退数などを月次のレポートで共有するほか、Slack・Chatworkなど貴社がお使いのチャットツールで随時ご連絡します。
             </p>
           </div>
         </div>
@@ -283,20 +292,14 @@ export default function RpoPage() {
             <div className="flex flex-wrap items-end gap-x-6 gap-y-4 mb-8">
               <div>
                 <p className="text-xs text-gray-500 mb-1">初期費用</p>
-                <p className="text-2xl font-bold">
-                  <Tbd>◯万円</Tbd>
-                </p>
+                <p className="text-2xl font-bold">無料</p>
               </div>
               <p className="text-2xl font-bold text-gray-300">＋</p>
               <div>
                 <p className="text-xs text-gray-500 mb-1">月額</p>
-                <p className="text-2xl font-bold">
-                  <Tbd>◯万円</Tbd>〜
-                </p>
+                <p className="text-2xl font-bold">5万円〜</p>
               </div>
-              <p className="text-sm text-gray-500">
-                （<Tbd>税込 or 税別</Tbd>）
-              </p>
+              <p className="text-sm text-gray-500">（税別）</p>
             </div>
             <ul className="space-y-2 text-sm text-gray-600">
               <li>・ご依頼の業務範囲に応じてお見積りします</li>

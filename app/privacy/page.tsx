@@ -120,7 +120,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         <dt className="text-gray-500">所在地</dt>
         <dd>神奈川県横浜市南区新川町5-30-2</dd>
         <dt className="text-gray-500">代表者</dt>
-        <dd>土元 直・入交 拓馬</dd>
+        <dd>代表取締役CEO 土元 直</dd>
         <dt className="text-gray-500">窓口</dt>
         <dd>
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-gray-900 underline underline-offset-2">

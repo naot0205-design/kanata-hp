@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "./_components/SiteHeader";
-import { CONTACT_EMAIL, LINE_URL, PUBLISHED_PAGES } from "./_lib/site";
+import { COMPANY_PROFILE, CONTACT_EMAIL, LINE_URL, PUBLISHED_PAGES } from "./_lib/site";
 import { InquiryForm } from "./_components/InquiryForm";
 import { Field, PrivacyCheck, formTheme } from "./_components/form";
 
@@ -25,9 +25,8 @@ export default function Home() {
           <p className="text-sm tracking-[0.3em] text-blue-300 mb-6">
             Kanata Inc.
           </p>
-          <h1 className="text-5xl md:text-7xl lg:text-[5rem] font-bold leading-tight tracking-tight mb-8">
-            可能性の、<br />
-            <span className="text-blue-400">その先へ。</span>
+          <h1 className="whitespace-nowrap text-[clamp(1.75rem,8.2vw,5rem)] font-bold leading-tight tracking-tight mb-8">
+            可能性の、<span className="text-blue-400">その先へ。</span>
           </h1>
           <p className="text-lg md:text-2xl text-gray-300 max-w-3xl leading-relaxed mb-12">
             <span className="inline-block">採用代行・エージェント向けSaaS・</span>
@@ -154,16 +153,7 @@ export default function Home() {
           <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
             <table className="w-full">
               <tbody>
-                {[
-                  ["商号", "株式会社kanata"],
-                  ["英文商号", "Kanata Inc."],
-                  ["設立", "2026年7月"],
-                  ["代表者", "土元 直・入交 拓馬"],
-                  ["資本金", "500万円"],
-                  ["事業内容", "採用業務代行（RPO） / エージェント向けSaaS「Folia」の開発・提供"],
-                  ["所在地", "神奈川県横浜市南区新川町5-30-2"],
-                  ["メールアドレス", CONTACT_EMAIL],
-                ].map(([label, value], i) => (
+                {COMPANY_PROFILE.map(([label, value], i) => (
                   <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
                     <th className="text-left py-5 px-8 text-sm font-medium text-gray-500 w-40 md:w-48 whitespace-nowrap align-top">
                       {label}
