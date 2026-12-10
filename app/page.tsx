@@ -220,9 +220,9 @@ export default function Home() {
               {
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />,
                 title: "Folia",
-                desc: "デモのご依頼や、導入のお打ち合わせはこちらから。",
+                desc: "14日間の無料トライアルや、デモのお申し込みはこちらから。",
                 href: PUBLISHED_PAGES.folia ? "/folia#form" : "#contact-form",
-                label: "デモ・お打ち合わせを申し込む",
+                label: "無料トライアル・デモを申し込む",
                 iconBg: "bg-sky-50 text-sky-700",
                 btn: "bg-sky-700 hover:bg-sky-600",
               },
@@ -273,7 +273,7 @@ export default function Home() {
           <div id="contact-form" className="mt-16 scroll-mt-24">
             <h3 className="text-xl font-bold text-gray-900 mb-2">フォームでのお問い合わせ</h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
-              採用代行のご相談・お見積り、Folia のデモやお打ち合わせのお申し込みはこちらから。
+              採用代行のご相談・お見積り、Folia の無料トライアル・デモのお申し込みはこちらから。
               <span className="whitespace-nowrap">担当者からご連絡します。</span>
             </p>
             <InquiryForm
@@ -287,7 +287,7 @@ export default function Home() {
                     選択してください
                   </option>
                   <option>採用代行（RPO）のご相談・お見積り</option>
-                  <option>Folia のデモ・お打ち合わせ</option>
+                  <option>Folia の無料トライアル・デモ</option>
                   <option>その他</option>
                 </select>
               </Field>

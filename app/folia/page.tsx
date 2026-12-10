@@ -42,7 +42,7 @@ function CtaButton({ dark = false }: { dark?: boolean }) {
         dark ? "bg-sky-700 hover:bg-sky-600 text-white" : "bg-gray-900 hover:bg-gray-800 text-white"
       }`}
     >
-      デモ・お打ち合わせを申し込む
+      14日間 無料で試してみる
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
       </svg>
@@ -109,7 +109,7 @@ const PLANS = [
   { label: "年額なら", value: "2", unit: "ヶ月分お得", note: "年間契約で実質10ヶ月分。", highlight: false },
 ];
 
-/** 打ち合わせの希望日時（第1〜第3希望） */
+/** デモの希望日時（第1〜第3希望） */
 const SCHEDULE_SLOTS = [
   { name: "schedule1", label: "第1希望", placeholder: "例：12月15日 14:00〜" },
   { name: "schedule2", label: "第2希望", placeholder: "例：12月16日 10:00〜" },
@@ -149,7 +149,7 @@ export default function FoliaPage() {
               面談を録音するだけで、議事録から履歴書・職務経歴書・推薦文まで下書きします。
             </p>
             <CtaButton dark />
-            <p className="mt-4 text-xs text-gray-500">14日間の無料トライアルをご用意しています。</p>
+            <p className="mt-4 text-xs text-gray-500">画面を見ながらのオンラインデモもご用意しています。</p>
           </div>
           <div className="mt-14 overflow-hidden rounded-2xl border border-sky-100 shadow-2xl">
             <Image
@@ -462,13 +462,13 @@ export default function FoliaPage() {
         </div>
       </section>
 
-      {/* ===== お打ち合わせフォーム ===== */}
+      {/* ===== 無料トライアル・デモのお申し込みフォーム ===== */}
       <section id="form" className="py-24 bg-sky-50/60 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle
             en="Contact"
-            ja="デモ・お打ち合わせのお申し込み"
-            lead="オンラインで画面をお見せしながら、Folia の使い方や導入についてご説明します。内容を確認のうえ、担当者から日程のご連絡をします。"
+            ja="無料トライアル・デモのお申し込み"
+            lead="内容を確認のうえ、担当者から14日間の無料トライアルのご案内をお送りします。画面を見ながらの説明をご希望の方には、オンラインでデモも行います。"
           />
 
           <InquiryForm kind="folia" color={C} className="relative max-w-2xl space-y-6 rounded-2xl border border-gray-100 bg-white p-8 md:p-10">
@@ -500,7 +500,7 @@ export default function FoliaPage() {
 
             <CheckboxGroup legend="今の候補者の管理方法" name="current" options={CURRENT_TOOLS} color={C} />
 
-            <FieldGroup color={C} legend="打ち合わせの希望日時" note="（3候補ほどご記入ください）">
+            <FieldGroup color={C} legend="デモの希望日時" note="（ご希望の方のみ・3候補ほどご記入ください）">
               {SCHEDULE_SLOTS.map((s) => (
                 <label key={s.name} className="flex items-center gap-3">
                   <span className="w-16 shrink-0 text-sm text-gray-600">{s.label}</span>

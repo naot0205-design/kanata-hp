@@ -43,7 +43,7 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
     ],
   },
   folia: {
-    title: "Folia デモ・お打ち合わせ",
+    title: "Folia 無料トライアル・デモ",
     fields: [
       { name: "company", label: "会社名", required: true },
       { name: "name", label: "お名前", required: true },
@@ -51,9 +51,9 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
       { name: "tel", label: "電話番号", required: true },
       { name: "seats", label: "利用を検討している人数", required: true },
       { name: "current", label: "今の候補者の管理方法", multi: true },
-      { name: "schedule1", label: "希望日時（第1希望）" },
-      { name: "schedule2", label: "希望日時（第2希望）" },
-      { name: "schedule3", label: "希望日時（第3希望）" },
+      { name: "schedule1", label: "デモ希望日時（第1希望）" },
+      { name: "schedule2", label: "デモ希望日時（第2希望）" },
+      { name: "schedule3", label: "デモ希望日時（第3希望）" },
       { name: "message", label: "ご質問・ご相談内容", long: true },
     ],
   },
