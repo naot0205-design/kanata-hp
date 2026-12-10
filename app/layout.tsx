@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "株式会社kanata | 採用代行・エージェント向けSaaS・転職支援",
   description:
-    "株式会社kanataは、採用業務代行（RPO）・エージェント向けSaaS「Folia」を手がける人材・採用支援会社です。",
+    "株式会社kanataは、採用支援（採用代行・RPO）、転職エージェント向けSaaS「Folia」、転職支援を手がける会社です。",
   openGraph: {
     title: "株式会社kanata",
     description: "可能性の、その先へ。採用代行・エージェント向けSaaS・転職支援で、企業と個人を次のフェーズへ。",
