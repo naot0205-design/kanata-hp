@@ -64,6 +64,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== ABOUT US（私たちについて・枠） ===== */}
+      <section id="about-us" className="bg-white px-4 pb-24 md:px-6">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#f4f8fd] px-6 py-20 text-center text-[#040e55] md:py-28">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#dbeafe_0%,transparent_55%),radial-gradient(ellipse_at_bottom_left,#ffffff_0%,transparent_55%)]"
+          />
+          <div className="relative">
+            <h2 className="text-5xl font-light tracking-[0.08em] md:text-7xl">ABOUT US</h2>
+            <p className="mt-3 text-base font-medium md:text-lg">私たちについて</p>
+            <div className="mx-auto mt-8 max-w-3xl space-y-3 text-sm leading-loose text-gray-700 md:text-base">
+              <p>
+                <span className="inline-block">人には、まだ気づいていない可能性がある。</span>
+                <span className="inline-block">企業には、まだ出会えていない人材がいる。</span>
+              </p>
+              <p>
+                <span className="inline-block">私たちは、人と企業の出会いを通じて、</span>
+                <span className="inline-block">それぞれが持つ可能性を引き出し、</span>
+                <span className="inline-block">新しい一歩を踏み出すきっかけをつくります。</span>
+              </p>
+              <p>
+                <span className="inline-block">単なる採用や転職の支援にとどまらず、</span>
+                <span className="inline-block">その先にある成長と成功に向き合います。</span>
+              </p>
+            </div>
+            <Link
+              href="/about"
+              className="group mt-12 inline-flex w-64 items-center justify-center gap-6 bg-[#040e55] py-4 text-lg text-white transition-colors hover:bg-blue-800"
+            >
+              More
+              <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 5l7 7-7 7M12 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ===== SERVICES ===== */}
       <section id="services" className="py-24 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
