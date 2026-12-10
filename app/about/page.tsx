@@ -36,10 +36,11 @@ const MEMBERS: Member[] = [
     initial: "土",
     photo: "/about/tsuchimoto-3.jpg",
     bio: [
-      "神奈川県横須賀市出身。大学卒業後、国内プライム上場のベッドメーカーで営業・商品企画を経験。",
-      "その後、個人事業主として横浜に事務所を構え、転職支援や不動産売買・賃貸を軸に活動したのち、株式会社kanataを設立。",
-      "現在は採用支援を行う傍ら、神奈川県が運営するベンチャー支援事業にも参画。",
-      "「キャリアだけが全てではないと心からそう思っております。周りの方々の課題解決に熱心に取り組みます。」",
+      "1997年生まれ。神奈川県横須賀市出身。",
+      "大学卒業後、東証プライム上場のベッドメーカーに入社し、営業・商品企画を経験。",
+      "その後、個人事業主として横浜に事務所を構え、転職支援や不動産の売買・賃貸を軸に活動したのち、株式会社kanataを共同創業。",
+      "現在は採用支援に取り組む傍ら、神奈川県が運営するベンチャー支援事業にも参画。",
+      "「キャリアだけがすべてではないと、心から思っています。周りの方々の課題解決に、真摯に向き合います。」",
     ],
   },
   {
@@ -51,10 +52,10 @@ const MEMBERS: Member[] = [
     initial: "入",
     photo: "/about/irimajiri.webp",
     bio: [
-      "神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、給食の現場を経験。",
-      "その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業を経験。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業に携わる。",
-      "現場・人材紹介・SaaSと幅広い経験を活かし、株式会社kanataを共同創業。",
-      "「人材紹介や採用代行の経験を活かして企業と候補者の架け橋になります。」",
+      "神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、フードサービス事業に従事。",
+      "その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業に従事。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業を担当。",
+      "現場、人材紹介、SaaSと幅広い経験を活かし、株式会社kanataを共同創業。",
+      "「人材紹介や採用代行の経験を活かし、企業と候補者の架け橋になります。」",
     ],
   },
   {
@@ -68,9 +69,9 @@ const MEMBERS: Member[] = [
     photoPosition: "50% 20%",
     bio: [
       "神奈川県横須賀市出身。外国語専門学校を卒業後、大手ホテルに入社し、接客・ホスピタリティの基礎を身につける。",
-      "その後は飲食業界でカフェやレストランの運営に携わり、アパレル事業の立ち上げやバーの店長など、業種を越えて現場の第一線を経験。",
-      "電気工事士の資格を取得して電気工事会社に入社し、技術職としての経験を積んだのち、株式会社NESTOを創業。現在は電気工事会社の経営者として事業を率いる。",
-      "幅広い業界の現場と、自ら会社を立ち上げた経営の経験を活かし、株式会社kanataを共同創業。事業づくりを支える。",
+      "その後、カフェやレストランの運営、アパレル事業の立ち上げ、バーの店長など、業種を越えて現場の第一線を経験。",
+      "電気工事士の資格を取得して電気工事会社に入社し、技術者として経験を積んだのち、株式会社NESTOを創業。経営者として事業を率いる。",
+      "幅広い業界の現場経験と、自ら会社を立ち上げた経営経験を活かし、株式会社kanataを共同創業。事業ディレクションを担う。",
     ],
   },
   {
@@ -84,8 +85,8 @@ const MEMBERS: Member[] = [
     photoPosition: "50% 25%",
     bio: [
       "2001年生まれ。神奈川県横須賀市出身。",
-      "看護師として病棟看護・訪問看護に携わる傍ら、個人事業主としてファイナンシャルプランナー（FP）およびキャリアアドバイザーとして活動。",
-      "医療現場で培った傾聴力と、個人事業主として培った知識や経験を活かし、転職をゴールとするのではなく、その先の人生を見据えたキャリア支援を行う。",
+      "看護師として病棟看護・訪問看護に携わる傍ら、個人事業主としてファイナンシャルプランナー（FP）・キャリアアドバイザーの活動を行う。",
+      "医療現場で培った傾聴力と、FP・キャリアアドバイザーとしての知識や経験を活かし、転職をゴールにするのではなく、その先の人生を見据えたキャリア支援を行う。",
     ],
   },
 ];
@@ -121,14 +122,14 @@ export default function AboutPage() {
       <main>
         {/* ===== HERO：ABOUT US ===== */}
         <section className="px-3 pt-20 md:px-6">
-          <div className="relative flex min-h-[340px] items-end overflow-hidden rounded-3xl bg-gray-950 text-white md:min-h-[420px]">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#1e3a5f_0%,_transparent_60%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#0f2027_0%,_transparent_70%)]" />
+          <div className="relative flex min-h-[340px] items-end overflow-hidden rounded-3xl bg-[#f4f8fd] text-[#040e55] md:min-h-[420px]">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#dbeafe_0%,_transparent_60%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#ffffff_0%,_transparent_70%)]" />
             <div className="relative w-full px-6 pb-10 md:px-12 md:pb-14">
               <h1 className="whitespace-nowrap text-5xl font-light tracking-wide sm:text-6xl md:text-8xl">ABOUT US</h1>
-              <p className="mt-3 text-lg font-bold md:text-xl">kanataについて</p>
-              <nav aria-label="パンくずリスト" className="mt-10 text-xs text-gray-300">
-                <Link href="/" className="hover:text-white">
+              <p className="mt-3 text-lg font-bold text-[#6ea8f0] md:text-xl">kanataについて</p>
+              <nav aria-label="パンくずリスト" className="mt-10 text-xs text-gray-500">
+                <Link href="/" className="hover:text-[#040e55]">
                   株式会社kanata
                 </Link>
                 <span aria-hidden="true" className="mx-2">

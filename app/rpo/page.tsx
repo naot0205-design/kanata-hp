@@ -208,12 +208,12 @@ export default function RpoPage() {
               <p className="text-sm text-gray-500 mb-1">共同創業者 兼 取締役COO / 採用コンサルタント</p>
               <p className="text-2xl font-bold text-gray-900 mb-6">入交 拓馬</p>
               <div className="space-y-3 text-sm leading-relaxed text-gray-600">
-                <p>神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、給食の現場を経験。</p>
+                <p>神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、フードサービス事業に従事。</p>
                 <p>
-                  その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業を経験。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業に携わる。
+                  その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業に従事。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業を担当。
                 </p>
-                <p>現場・人材紹介・SaaSと幅広い経験を活かし、株式会社kanataを共同創業。採用代行事業を担当。</p>
-                <p className="font-medium text-gray-800">「人材紹介や採用代行の経験を活かして企業と候補者の架け橋になります。」</p>
+                <p>現場、人材紹介、SaaSと幅広い経験を活かし、株式会社kanataを共同創業。採用代行事業を担当。</p>
+                <p className="font-medium text-gray-800">「人材紹介や採用代行の経験を活かし、企業と候補者の架け橋になります。」</p>
               </div>
             </div>
           </div>
