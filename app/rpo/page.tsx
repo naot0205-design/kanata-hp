@@ -208,7 +208,7 @@ export default function RpoPage() {
               <p className="text-sm text-gray-500 mb-1">共同創業者 兼 取締役COO / 採用コンサルタント</p>
               <p className="text-2xl font-bold text-gray-900 mb-6">入交 拓馬</p>
               <div className="space-y-3 text-sm leading-relaxed text-gray-600">
-                <p>神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、フードサービス事業に従事。</p>
+                <p>1997年生まれ。神奈川県横須賀市出身。神奈川大学を卒業後、株式会社LEOCに入社し、フードサービス事業に従事。</p>
                 <p>
                   その後、株式会社オノデラユーザーランで外国人材の紹介に携わり、フリー株式会社ではSaaS事業に従事。さらに、会社クチコミサイトを運営するオープンワーク株式会社で、SaaSと人材をかけ合わせた事業を担当。
                 </p>
