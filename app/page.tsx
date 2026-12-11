@@ -96,17 +96,9 @@ export default function Home() {
             <p className="mt-3 text-base font-medium md:text-lg">私たちについて</p>
             <div className="mx-auto mt-8 max-w-3xl space-y-3 text-sm leading-loose text-gray-700 md:text-base">
               <p>
-                <span className="inline-block">人には、まだ気づいていない可能性がある。</span>
-                <span className="inline-block">企業には、まだ出会えていない人材がいる。</span>
-              </p>
-              <p>
                 <span className="inline-block">私たちは、人と企業の出会いを通じて、</span>
                 <span className="inline-block">それぞれが持つ可能性を引き出し、</span>
                 <span className="inline-block">新しい一歩を踏み出すきっかけをつくります。</span>
-              </p>
-              <p>
-                <span className="inline-block">単なる採用や転職の支援にとどまらず、</span>
-                <span className="inline-block">その先にある成長と成功に向き合います。</span>
               </p>
             </div>
             <Link
