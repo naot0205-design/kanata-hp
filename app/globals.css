@@ -21,6 +21,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ===== トップの最初の画面の高さ ===== */
+/* 画面いっぱいの高さ。スマホでスクロール中に上下のバーが縮んでも伸び縮みしないよう、
+   バーが出ているときの高さ（svh）に固定する。svh 非対応の古い端末は vh で表示 */
+.kanata-hero {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
 /* ===== トップの最初の画面：彼方へ光が飛んでいく動き ===== */
 /* 左下から右上の遠く（彼方）へ、細い光の筋が小さくなりながら飛んでいく */
 .kanata-lights {
@@ -37,6 +45,8 @@ body {
   top: 5%;
   width: 60vmax;
   height: 60vmax;
+  width: 60svmax;
+  height: 60svmax;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(110, 168, 240, 0.22) 0%, rgba(110, 168, 240, 0.08) 35%, transparent 65%);
   animation: kanata-breathe 6s ease-in-out infinite;

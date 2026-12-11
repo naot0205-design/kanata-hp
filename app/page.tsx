@@ -26,7 +26,7 @@ export default function Home() {
       {/* ===== HERO ===== */}
       <section
         id="top"
-        className="relative pt-16 min-h-screen flex items-center bg-white text-[#040e55] overflow-hidden"
+        className="kanata-hero relative pt-16 flex items-center bg-white text-[#040e55] overflow-hidden"
       >
         {/* 彼方へ光が飛んでいく動き（飾り。見た目は globals.css の .kanata-light） */}
         <div aria-hidden="true" className="kanata-lights">
