@@ -64,7 +64,7 @@ const MEMBERS: Member[] = [
     name: "髙橋 一矢",
     romaji: "KAZUYA TAKAHASHI",
     role: "共同創業者",
-    area: "事業ディレクション",
+    area: "事業開発",
     initial: "髙",
     photo: "/about/takahashi-4.jpg",
     photoPosition: "50% 20%",
