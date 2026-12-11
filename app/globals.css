@@ -52,8 +52,17 @@ body {
   transform-origin: right center;
   opacity: 0;
   animation-name: kanata-fly;
+  animation-duration: var(--kanata-light-duration, 8s);
   animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
   animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* スマホは画面が狭く、同じ秒数だとゆっくりに見えるので速めに飛ばす */
+@media (max-width: 767px) {
+  .kanata-light {
+    animation-duration: calc(var(--kanata-light-duration, 8s) * 0.5);
+  }
 }
 
 @keyframes kanata-fly {

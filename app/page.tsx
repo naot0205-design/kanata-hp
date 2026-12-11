@@ -34,7 +34,7 @@ export default function Home() {
             <span
               key={i}
               className="kanata-light"
-              style={{ top: l.top, width: l.width, animationDuration: l.duration, animationDelay: l.delay }}
+              style={{ top: l.top, width: l.width, animationDelay: l.delay, "--kanata-light-duration": l.duration } as React.CSSProperties}
             />
           ))}
         </div>
