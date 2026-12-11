@@ -114,7 +114,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
   {
     title: "11. お問い合わせ窓口",
     body: (
-      <dl className="grid grid-cols-[6rem_1fr] gap-y-2">
+      <dl className="grid grid-cols-[6rem_minmax(0,1fr)] gap-y-2 [&_dd]:break-words">
         <dt className="text-gray-500">事業者名</dt>
         <dd>株式会社kanata</dd>
         <dt className="text-gray-500">所在地</dt>

@@ -129,7 +129,7 @@ export default function AboutPage() {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#dbeafe_0%,_transparent_60%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#ffffff_0%,_transparent_70%)]" />
             <div className="relative w-full px-6 pb-10 md:px-12 md:pb-14">
-              <h1 className="whitespace-nowrap text-5xl font-light tracking-wide sm:text-6xl md:text-8xl">ABOUT US</h1>
+              <h1 className="whitespace-nowrap text-[min(3rem,13vw)] font-light tracking-wide sm:text-6xl md:text-8xl">ABOUT US</h1>
               <p className="mt-3 text-lg font-bold text-[#6ea8f0] md:text-xl">kanataについて</p>
               <nav aria-label="パンくずリスト" className="mt-10 text-xs text-gray-500">
                 <Link href="/" className="hover:text-[#040e55]">
@@ -212,13 +212,13 @@ export default function AboutPage() {
 
         {/* ===== COMPANY ===== */}
         <section className="border-t border-gray-100 py-24 md:py-32">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1fr_2fr]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-[1fr_2fr]">
             <Heading en="COMPANY" ja="会社概要" />
             <dl>
               {COMPANY_PROFILE.map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-gray-200 py-5 text-sm md:grid-cols-[10rem_1fr]">
+                <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-gray-200 py-5 text-sm md:grid-cols-[10rem_minmax(0,1fr)]">
                   <dt className="font-bold text-gray-900">{label}</dt>
-                  <dd className="leading-relaxed text-gray-600">{value}</dd>
+                  <dd className="break-words leading-relaxed text-gray-600">{value}</dd>
                 </div>
               ))}
             </dl>

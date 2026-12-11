@@ -22,8 +22,10 @@ export default function Home() {
           <p className="text-sm tracking-[0.3em] text-blue-600 mb-6">
             Kanata Inc.
           </p>
-          <h1 className="whitespace-nowrap text-[clamp(1.75rem,8.2vw,5rem)] font-bold leading-tight tracking-tight mb-8">
-            可能性の、<span className="text-[#6ea8f0]">その先へ。</span>
+          {/* ふだんは1行。文字サイズを大きくしている端末など、収まらないときだけ「可能性の、／その先へ。」で折り返す */}
+          <h1 className="text-[clamp(1.75rem,8.2vw,5rem)] font-bold leading-tight tracking-tight mb-8">
+            <span className="inline-block">可能性の、</span>
+            <span className="inline-block text-[#6ea8f0]">その先へ。</span>
           </h1>
           <p className="text-lg md:text-2xl text-gray-600 max-w-3xl leading-relaxed mb-12">
             <span className="inline-block">採用代行・エージェント向けSaaS・</span>
@@ -60,7 +62,7 @@ export default function Home() {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#dbeafe_0%,transparent_55%),radial-gradient(ellipse_at_bottom_left,#ffffff_0%,transparent_55%)]"
           />
           <div className="relative">
-            <h2 className="text-5xl font-light tracking-[0.08em] md:text-7xl">ABOUT US</h2>
+            <h2 className="whitespace-nowrap text-[min(3rem,12vw)] font-light tracking-[0.08em] md:text-7xl">ABOUT US</h2>
             <p className="mt-3 text-base font-medium md:text-lg">私たちについて</p>
             <div className="mx-auto mt-8 max-w-3xl space-y-3 text-sm leading-loose text-gray-700 md:text-base">
               <p>
@@ -79,7 +81,7 @@ export default function Home() {
             </div>
             <Link
               href="/about"
-              className="group mt-12 inline-flex w-64 items-center justify-center gap-6 bg-[#040e55] py-4 text-lg text-white transition-colors hover:bg-blue-800"
+              className="group mt-12 inline-flex w-full max-w-64 items-center justify-center gap-6 bg-[#040e55] py-4 text-lg text-white transition-colors hover:bg-blue-800"
             >
               More
               <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -186,14 +188,15 @@ export default function Home() {
           </div>
 
           <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-            <table className="w-full">
-              <tbody>
+            {/* スマホでは「項目名を上・中身を下」に積む（画面幅や文字サイズの設定で右側が切れないように） */}
+            <table className="block w-full md:table">
+              <tbody className="block md:table-row-group">
                 {COMPANY_PROFILE.map(([label, value], i) => (
-                  <tr key={i} className={`border-b border-gray-50 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
-                    <th className="text-left py-5 px-8 text-sm font-medium text-gray-500 w-40 md:w-48 whitespace-nowrap align-top">
+                  <tr key={i} className={`block border-b border-gray-50 px-6 py-4 md:table-row md:p-0 ${i % 2 === 0 ? "bg-white" : "bg-gray-50/50"}`}>
+                    <th className="block text-left text-xs font-medium text-gray-500 md:table-cell md:w-48 md:whitespace-nowrap md:px-8 md:py-5 md:align-top md:text-sm">
                       {label}
                     </th>
-                    <td className="py-5 px-8 text-gray-900 text-sm leading-relaxed">
+                    <td className="mt-1 block break-words text-sm leading-relaxed text-gray-900 md:mt-0 md:table-cell md:px-8 md:py-5">
                       {value}
                     </td>
                   </tr>
@@ -216,18 +219,18 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="text-gray-600 leading-relaxed mb-8">
               その他のお問い合わせは、
-              <span className="whitespace-nowrap">以下のメールアドレスより</span>
-              <span className="whitespace-nowrap">お気軽にご連絡ください。</span>
+              <span className="inline-block">以下のメールアドレスより</span>
+              <span className="inline-block">お気軽にご連絡ください。</span>
             </p>
 
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="inline-flex items-center gap-3 bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-full font-medium transition-colors text-lg"
+              className="inline-flex max-w-full items-center gap-3 bg-gray-900 hover:bg-gray-800 text-white px-6 md:px-8 py-4 rounded-full font-medium transition-colors text-base md:text-lg"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              {CONTACT_EMAIL}
+              <span className="min-w-0 break-all">{CONTACT_EMAIL}</span>
             </a>
 
           </div>

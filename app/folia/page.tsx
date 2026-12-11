@@ -238,7 +238,7 @@ export default function FoliaPage() {
       <section className="py-24 bg-sky-50/60">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Feature 01" ja="面談を録音するだけ。書類は、AIが書く。" />
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
               <ol className="mb-8 flex flex-wrap items-center gap-2 text-sm font-bold text-gray-900">
                 {FLOW.map((f, i) => (
@@ -248,7 +248,7 @@ export default function FoliaPage() {
                   </li>
                 ))}
               </ol>
-              <div className="mb-6 flex items-end gap-6 rounded-2xl bg-white p-6 border border-gray-100">
+              <div className="mb-6 flex flex-wrap items-end gap-x-6 gap-y-2 rounded-2xl bg-white p-6 border border-gray-100">
                 <div>
                   <p className="text-xs text-gray-500 mb-1">これまで</p>
                   <p className="text-3xl font-bold text-gray-500">15〜20<span className="text-base font-medium">分</span></p>
@@ -273,7 +273,7 @@ export default function FoliaPage() {
       <section className="py-24 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Feature 02" ja="担当も、チーム全体も、1画面で見渡せる" />
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <ul className="space-y-4">
               <Check>候補者・選考状況を一覧で把握</Check>
               <Check>選考パイプラインで進捗が一目</Check>

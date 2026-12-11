@@ -201,7 +201,7 @@ export default function RpoPage() {
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle en="Member" ja="担当者紹介" />
           <div className="max-w-4xl rounded-2xl border border-gray-100 p-8 md:grid md:grid-cols-[200px_1fr] md:gap-10 md:p-10">
-            <div className="relative mb-6 aspect-square w-40 overflow-hidden rounded-xl md:mb-0 md:w-full">
+            <div className="relative mb-6 aspect-square w-40 max-w-full overflow-hidden rounded-xl md:mb-0 md:w-full">
               <Image src="/about/irimajiri.webp" alt="入交 拓馬" fill sizes="(min-width: 768px) 200px, 160px" className="object-cover" />
             </div>
             <div>
