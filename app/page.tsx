@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "./_components/SiteHeader";
 import { COMPANY_PROFILE, CONTACT_EMAIL, LINE_URL, PUBLISHED_PAGES } from "./_lib/site";
 import { InquiryForm } from "./_components/InquiryForm";
 import { Field, PrivacyCheck, formTheme } from "./_components/form";
+import { HeroHeightLock } from "./_components/HeroHeightLock";
 
 /** トップの最初の画面で飛ぶ光の筋（高さ・長さ・速さ・出だしをずらして自然に見せる） */
 /** top はパソコン、topSm はスマホ（縦長なので出発位置を画面の中ほどまで散らす） */
@@ -28,6 +29,7 @@ export default function Home() {
         id="top"
         className="kanata-hero relative pt-16 flex items-center bg-white text-[#040e55] overflow-hidden"
       >
+        <HeroHeightLock />
         {/* 彼方へ光が飛んでいく動き（飾り。見た目は globals.css の .kanata-light） */}
         <div aria-hidden="true" className="kanata-lights">
           <div className="kanata-horizon" />
