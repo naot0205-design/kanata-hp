@@ -22,11 +22,18 @@ body {
 }
 
 /* ===== トップの最初の画面の高さ ===== */
-/* 画面いっぱいの高さ。スマホでスクロール中に上下のバーが縮んでも伸び縮みしないよう、
-   バーが出ているときの高さ（svh）に固定する。svh 非対応の古い端末は vh で表示 */
+/* パソコン：画面いっぱいの高さ */
 .kanata-hero {
   min-height: 100vh;
-  min-height: 100svh;
+}
+
+/* スマホ：画面の高さに合わせない（中身の分＋余白の決まった高さ）。
+   LINE などのアプリ内ブラウザはスクロールでバーが隠れると表示窓そのものが大きくなり、
+   画面の高さに合わせていると最初の画面が伸びて、下の ABOUT US が押し下げられてしまうため */
+@media (max-width: 767px) {
+  .kanata-hero {
+    min-height: 0;
+  }
 }
 
 /* ===== トップの最初の画面：彼方へ光が飛んでいく動き ===== */
@@ -45,8 +52,6 @@ body {
   top: 5%;
   width: 60vmax;
   height: 60vmax;
-  width: 60svmax;
-  height: 60svmax;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(110, 168, 240, 0.22) 0%, rgba(110, 168, 240, 0.08) 35%, transparent 65%);
   animation: kanata-breathe 6s ease-in-out infinite;
@@ -72,6 +77,11 @@ body {
 /* スマホ：縦長なので出発位置を中ほどまで散らし、角度を急にして右上（彼方）へ上がっていく。
    画面が狭く同じ秒数だとゆっくりに見えるので、パソコンの3倍の速さで飛ばす */
 @media (max-width: 767px) {
+  /* 右上の明かりも画面の幅（スクロールで変わらない）を基準にする */
+  .kanata-horizon {
+    width: 130vw;
+    height: 130vw;
+  }
   .kanata-light {
     top: var(--kanata-light-top-sm, 90%);
     animation-name: kanata-fly-sm;
