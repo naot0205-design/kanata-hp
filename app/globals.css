@@ -44,6 +44,7 @@ body {
 
 .kanata-light {
   position: absolute;
+  top: var(--kanata-light-top, 90%);
   left: -25%;
   height: 2px;
   border-radius: 9999px;
@@ -58,10 +59,30 @@ body {
   will-change: transform, opacity;
 }
 
-/* スマホは画面が狭く、同じ秒数だとゆっくりに見えるので速めに飛ばす */
+/* スマホ：縦長なので出発位置を中ほどまで散らし、角度を急にして右上（彼方）へ上がっていく。
+   画面が狭く同じ秒数だとゆっくりに見えるので、パソコンの3倍の速さで飛ばす */
 @media (max-width: 767px) {
   .kanata-light {
-    animation-duration: calc(var(--kanata-light-duration, 8s) * 0.5);
+    top: var(--kanata-light-top-sm, 90%);
+    animation-name: kanata-fly-sm;
+    animation-duration: calc(var(--kanata-light-duration, 8s) / 3);
+  }
+}
+
+@keyframes kanata-fly-sm {
+  0% {
+    transform: rotate(-32deg) translateX(0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(-32deg) translateX(170vw) scale(0.15);
+    opacity: 0;
   }
 }
 

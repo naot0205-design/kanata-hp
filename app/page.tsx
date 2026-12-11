@@ -5,13 +5,14 @@ import { InquiryForm } from "./_components/InquiryForm";
 import { Field, PrivacyCheck, formTheme } from "./_components/form";
 
 /** トップの最初の画面で飛ぶ光の筋（高さ・長さ・速さ・出だしをずらして自然に見せる） */
+/** top はパソコン、topSm はスマホ（縦長なので出発位置を画面の中ほどまで散らす） */
 const HERO_LIGHTS = [
-  { top: "92%", width: "220px", duration: "7s", delay: "0s" },
-  { top: "78%", width: "140px", duration: "9s", delay: "1.8s" },
-  { top: "100%", width: "260px", duration: "8s", delay: "3.5s" },
-  { top: "70%", width: "110px", duration: "10s", delay: "5.2s" },
-  { top: "86%", width: "180px", duration: "7.5s", delay: "6.6s" },
-  { top: "96%", width: "120px", duration: "9.5s", delay: "8.4s" },
+  { top: "92%", topSm: "95%", width: "220px", duration: "7s", delay: "0s" },
+  { top: "78%", topSm: "55%", width: "140px", duration: "9s", delay: "1.8s" },
+  { top: "100%", topSm: "80%", width: "260px", duration: "8s", delay: "3.5s" },
+  { top: "70%", topSm: "40%", width: "110px", duration: "10s", delay: "5.2s" },
+  { top: "86%", topSm: "100%", width: "180px", duration: "7.5s", delay: "6.6s" },
+  { top: "96%", topSm: "68%", width: "120px", duration: "9.5s", delay: "8.4s" },
 ];
 
 /** カード全体を押せるとき（リンク先があるとき）の見た目 */
@@ -34,7 +35,15 @@ export default function Home() {
             <span
               key={i}
               className="kanata-light"
-              style={{ top: l.top, width: l.width, animationDelay: l.delay, "--kanata-light-duration": l.duration } as React.CSSProperties}
+              style={
+                {
+                  width: l.width,
+                  animationDelay: l.delay,
+                  "--kanata-light-top": l.top,
+                  "--kanata-light-top-sm": l.topSm,
+                  "--kanata-light-duration": l.duration,
+                } as React.CSSProperties
+              }
             />
           ))}
         </div>
