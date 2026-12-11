@@ -20,3 +20,66 @@ body {
   font-family: var(--font-zen-old-mincho), 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ===== トップの最初の画面：彼方へ光が飛んでいく動き ===== */
+/* 左下から右上の遠く（彼方）へ、細い光の筋が小さくなりながら飛んでいく */
+.kanata-lights {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 光が向かう先（右上）のやわらかな明かり */
+.kanata-horizon {
+  position: absolute;
+  right: -10%;
+  top: 5%;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(110, 168, 240, 0.22) 0%, rgba(110, 168, 240, 0.08) 35%, transparent 65%);
+  animation: kanata-breathe 6s ease-in-out infinite;
+}
+
+.kanata-light {
+  position: absolute;
+  left: -25%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(110, 168, 240, 0) 0%, rgba(110, 168, 240, 0.55) 70%, rgba(255, 255, 255, 1) 100%);
+  box-shadow: 0 0 10px rgba(110, 168, 240, 0.55);
+  transform-origin: right center;
+  opacity: 0;
+  animation-name: kanata-fly;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-iteration-count: infinite;
+}
+
+@keyframes kanata-fly {
+  0% {
+    transform: rotate(-16deg) translateX(0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(-16deg) translateX(135vw) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes kanata-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* 「動きを減らす」設定の人には動かさない */
+@media (prefers-reduced-motion: reduce) {
+  .kanata-light { display: none; }
+  .kanata-horizon { animation: none; }
+}

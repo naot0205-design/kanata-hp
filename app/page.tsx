@@ -4,6 +4,16 @@ import { COMPANY_PROFILE, CONTACT_EMAIL, LINE_URL, PUBLISHED_PAGES } from "./_li
 import { InquiryForm } from "./_components/InquiryForm";
 import { Field, PrivacyCheck, formTheme } from "./_components/form";
 
+/** トップの最初の画面で飛ぶ光の筋（高さ・長さ・速さ・出だしをずらして自然に見せる） */
+const HERO_LIGHTS = [
+  { top: "92%", width: "220px", duration: "7s", delay: "0s" },
+  { top: "78%", width: "140px", duration: "9s", delay: "1.8s" },
+  { top: "100%", width: "260px", duration: "8s", delay: "3.5s" },
+  { top: "70%", width: "110px", duration: "10s", delay: "5.2s" },
+  { top: "86%", width: "180px", duration: "7.5s", delay: "6.6s" },
+  { top: "96%", width: "120px", duration: "9.5s", delay: "8.4s" },
+];
+
 /** カード全体を押せるとき（リンク先があるとき）の見た目 */
 const LINKED_CARD = "relative cursor-pointer has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-400";
 
@@ -17,6 +27,17 @@ export default function Home() {
         id="top"
         className="relative pt-16 min-h-screen flex items-center bg-white text-[#040e55] overflow-hidden"
       >
+        {/* 彼方へ光が飛んでいく動き（飾り。見た目は globals.css の .kanata-light） */}
+        <div aria-hidden="true" className="kanata-lights">
+          <div className="kanata-horizon" />
+          {HERO_LIGHTS.map((l, i) => (
+            <span
+              key={i}
+              className="kanata-light"
+              style={{ top: l.top, width: l.width, animationDuration: l.duration, animationDelay: l.delay }}
+            />
+          ))}
+        </div>
 
         <div className="relative max-w-6xl mx-auto px-6 py-24">
           <p className="text-sm tracking-[0.3em] text-blue-600 mb-6">
