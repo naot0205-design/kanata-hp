@@ -72,9 +72,10 @@ export function MemberCards({ members }: { members: Member[] }) {
 
   return (
     <>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* カードの大きさは「パソコンで4列・タブレットで2列」のまま、人数が列より少ない段は中央にそろえる */}
+      <ul className="mt-12 flex flex-wrap justify-center gap-6">
         {members.map((m) => (
-          <li key={m.id}>
+          <li key={m.id} className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]">
             <button
               type="button"
               onClick={() => setOpenId(m.id)}
