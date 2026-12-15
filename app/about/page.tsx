@@ -26,6 +26,13 @@ const VALUES = [
   { en: "Beyond", ja: "期待を超える", body: "相手の期待に応えるだけでなく、その先にある価値を提供する。" },
 ];
 
+/**
+ * サイトに表示しないメンバー（id を書く）。プロフィールと写真はこのファイルにそのまま残してあるので、
+ * ここから id を消せばすぐ元通り表示される。
+ * - takahashi：2026-12 に一時的に非表示
+ */
+const HIDDEN_MEMBER_IDS = ["takahashi"];
+
 const MEMBERS: Member[] = [
   {
     id: "tsuchimoto",
@@ -206,7 +213,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-6xl px-6">
             <Heading en="MEMBER" ja="メンバーのご紹介" center />
 
-            <MemberCards members={MEMBERS} />
+            <MemberCards members={MEMBERS.filter((m) => !HIDDEN_MEMBER_IDS.includes(m.id))} />
           </div>
         </section>
 
