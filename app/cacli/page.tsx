@@ -326,13 +326,16 @@ export default function CacliPage() {
         </div>
       </section>
 
-      {/* ===== 使うほど賢く ===== */}
+      {/* ===== チームの記録まで覚えている ===== */}
       <section className="py-24 bg-gray-950 text-white">
         <div className="max-w-6xl mx-auto px-6">
           <p className="text-sm tracking-[0.3em] text-sky-300 uppercase mb-3">Data</p>
-          <h2 className="mb-6 text-3xl md:text-4xl font-bold leading-snug">使うほど、あなたの仕事に合わせて賢くなる</h2>
+          <h2 className="mb-6 text-[clamp(1.5rem,7vw,1.875rem)] md:text-4xl font-bold leading-snug">
+            <span className="inline-block">チームの選考結果まで、</span>
+            <span className="inline-block">覚えている</span>
+          </h2>
           <p className="mb-12 max-w-2xl text-gray-300 leading-relaxed">
-            別々の AI に毎回説明し直す必要はありません。面談・応募・選考の記録が CACLI にたまるほど、AI はその候補者とあなたの仕事の型を踏まえて答えます。
+            ChatGPT が知らないのは、目の前の候補者だけではありません。チームの誰かが同じ求人に応募したとき、書類で見送られたのか、最終面接まで進んだのか。CACLI は、チームにたまった応募と選考の記録を踏まえて答えます。
           </p>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="rounded-2xl border border-white/10 bg-white/5 p-8">
@@ -342,12 +345,15 @@ export default function CacliPage() {
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/5 p-8">
-              <h3 className="mb-3 text-lg font-bold">あなたの型に、寄っていく</h3>
+              <h3 className="mb-3 text-lg font-bold">チームの選考結果が、次の提案に効く</h3>
               <p className="text-sm leading-relaxed text-gray-300">
-                応募や選考のデータがたまるほど、書類の書き方や求人の提案が、あなたの仕事に近づいていきます。
+                自分の候補者ではまだ応募したことがない求人でも、チームの誰かの選考結果を踏まえて提案します。どの段階で見送られたかが、次の書類や面接対策に生きます。
               </p>
             </div>
           </div>
+          <p className="mt-6 text-xs leading-relaxed text-gray-400">
+            ほかの担当者の候補者については、名前や連絡先は AI に渡さず、選考の段階や年代などの大まかな傾向だけを使います。
+          </p>
         </div>
       </section>
 
