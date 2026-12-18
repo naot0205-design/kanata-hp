@@ -153,19 +153,19 @@ export default function Home() {
             </div>
 
             {/* Service 2 */}
-            <div className={`group p-8 rounded-2xl bg-white border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.folia ? LINKED_CARD : ""}`}>
+            <div className={`group p-8 rounded-2xl bg-white border border-gray-100 hover:border-blue-200 hover:shadow-lg transition-all ${PUBLISHED_PAGES.cacli ? LINKED_CARD : ""}`}>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
                 <svg className="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-3">エージェント向けSaaS Folia</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">CA向け AI エージェント CACLI</h3>
               <p className="text-gray-600 leading-relaxed text-sm mt-3">
-                転職エージェント向け候補者管理システム。候補者・求人・進捗を一元管理し、エージェント業務の生産性を飛躍的に向上させるクラウドツールです。
+                話しかけるだけで、候補者管理が片づく。キャリアアドバイザーのための AI エージェント。相談も、候補者の記録も、書類づくりも、ひとつの会話で進みます。
               </p>
-              {PUBLISHED_PAGES.folia && (
+              {PUBLISHED_PAGES.cacli && (
                 <Link
-                  href="/folia"
+                  href="/cacli"
                   className="inline-flex items-center gap-1 mt-5 text-sm font-medium text-blue-600 group-hover:text-blue-700 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
                 >
                   詳しく見る
@@ -272,9 +272,9 @@ export default function Home() {
               },
               {
                 icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />,
-                title: "Folia",
-                desc: "14日間の無料トライアルや、デモのお申し込みはこちらから。",
-                href: PUBLISHED_PAGES.folia ? "/folia#form" : "#contact-form",
+                title: "CACLI",
+                desc: "無料トライアルや、デモのお申し込みはこちらから。",
+                href: PUBLISHED_PAGES.cacli ? "/cacli#form" : "#contact-form",
                 label: "無料トライアル・デモを申し込む",
                 iconBg: "bg-sky-50 text-sky-700",
                 btn: "bg-sky-700 hover:bg-sky-600",
@@ -322,11 +322,11 @@ export default function Home() {
             ))}
           </div>
 
-          {/* 採用代行・Folia のご相談フォーム（内容は Slack の #hp問い合わせ に届く） */}
+          {/* 採用代行・CACLI のご相談フォーム（内容は Slack の #hp問い合わせ に届く） */}
           <div id="contact-form" className="mt-16 scroll-mt-24">
             <h3 className="text-xl font-bold text-gray-900 mb-2">フォームでのお問い合わせ</h3>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
-              採用代行のご相談・お見積り、Folia の無料トライアル・デモのお申し込みはこちらから。
+              採用代行のご相談・お見積り、CACLI の無料トライアル・デモのお申し込みはこちらから。
               <span className="whitespace-nowrap">担当者からご連絡します。</span>
             </p>
             <InquiryForm
@@ -340,7 +340,7 @@ export default function Home() {
                     選択してください
                   </option>
                   <option>採用代行（RPO）のご相談・お見積り</option>
-                  <option>Folia の無料トライアル・デモ</option>
+                  <option>CACLI の無料トライアル・デモ</option>
                   <option>その他</option>
                 </select>
               </Field>
