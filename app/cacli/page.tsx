@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, baseOpenGraph } from "../_lib/site";
 
 const TITLE = "CACLI（カクライ）｜キャリアアドバイザーのための AI エージェント";
 const DESCRIPTION =
-  "話しかけるだけで、候補者管理が片づく。CACLI は、相談も候補者の記録も書類づくりも、ひとつの会話で進められる、キャリアアドバイザーのための AI エージェントです。";
+  "ChatGPT は、あなたの候補者を知らない。CACLI は、候補者の経歴も、応募先の企業も、求人の中身も覚えている、キャリアアドバイザーのための AI エージェントです。毎回イチから説明しなくても、一言で、その人のための推薦文や返信が出てきます。";
 
 export const metadata: Metadata = {
   title: `${TITLE}｜株式会社kanata`,
@@ -94,16 +94,24 @@ function CtaButton({ dark = false }: { dark?: boolean }) {
 }
 
 /** 画面写真（デモ用の架空の候補者で撮ったもの） */
-function Shot({ src, alt, caption, w, h }: { src: string; alt: string; caption?: string; w: number; h: number }) {
+// 画面写真は高精細の画面でも文字がにじまないよう、2 倍の細かさ（2560×1456）で撮っている。
+// 圧縮も弱める（quality は next.config.ts の images.qualities にある値にする）。
+const SHOT_W = 2560;
+const SHOT_H = 1456;
+const SHOT_QUALITY = 90;
+
+function Shot({ src, alt, caption, wide = false }: { src: string; alt: string; caption?: string; wide?: boolean }) {
   return (
     <figure>
       <div className="overflow-hidden rounded-2xl border border-gray-100 shadow-sm">
         <Image
           src={src}
           alt={alt}
-          width={w}
-          height={h}
-          sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+          width={SHOT_W}
+          height={SHOT_H}
+          quality={SHOT_QUALITY}
+          // 横いっぱいに出す写真と、2 列に並べる写真で、ブラウザが選ぶ画像の大きさを変える
+          sizes={wide ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"}
           className="w-full h-auto"
         />
       </div>
@@ -126,16 +134,16 @@ function Check({ children, className = "" }: { children: React.ReactNode; classN
 /** 「つぎはぎ」になっている今の使い方 */
 const PATCHWORK = [
   {
-    title: "AI と台帳が、別々",
-    body: "ChatGPT や Gemini に経歴を貼って推薦文を作り、できた文章をまた Excel や管理ツールに手で戻す。",
+    title: "候補者のことを、知らない",
+    body: "経歴、希望年収、面談で聞いた転職の理由。新しい画面を開くたびに、貼り直して説明している。",
   },
   {
-    title: "毎回、ゼロから説明",
-    body: "AI は候補者のことを覚えていない。新しい画面を開くたびに、経歴や希望を貼り直している。",
+    title: "応募先の企業を、知らない",
+    body: "どんな会社か、選考がどこまで進んでいるか。AI に相談する前に、まず状況の説明から始まる。",
   },
   {
-    title: "記録が、ばらばら",
-    body: "面談メモ、LINE のやりとり、届いた PDF。どこに何があるか、探すところから始まる。",
+    title: "求人の中身を、知らない",
+    body: "仕事内容、応募条件、年収の幅。求人票まで貼らないと、推薦文が候補者と求人を結びつけてくれない。",
   },
 ];
 
@@ -184,28 +192,31 @@ export default function CacliPage() {
       <section className="relative pt-16 bg-sky-50 text-gray-900 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#bae6fd_0%,_transparent_60%)] opacity-70" />
         <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
-          <div className="max-w-3xl">
+          <div className="max-w-4xl">
             <CacliLogo className="text-3xl text-[#0b1f4d]" />
             <p className="mt-4 text-xs tracking-[0.3em] text-sky-700 mb-8">AI AGENT FOR CAREER ADVISORS</p>
-            <h1 className="text-[clamp(1.5rem,8vw,2.25rem)] sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight mb-8">
-              <span className="inline-block">話しかけるだけで、</span>
+            <h1 className="text-[clamp(1.25rem,6.6vw,2.25rem)] sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-8">
+              <span className="inline-block">ChatGPT は、</span>
               <br />
-              <span className="inline-block text-sky-700">候補者管理が片づく。</span>
+              <span className="inline-block text-sky-700">あなたの候補者を知らない。</span>
             </h1>
-            <p className="max-w-2xl text-base md:text-lg text-gray-600 leading-relaxed mb-10">
-              Gemini や ChatGPT を、別の画面でつぎはぎしていませんか。
+            <p className="max-w-3xl text-base md:text-lg text-gray-600 leading-relaxed mb-10">
+              候補者の経歴も、応募先の企業も、求人の中身も。
               <br className="hidden md:block" />
-              CACLI なら、相談も記録も書類も、ひとつの会話で。
+              汎用の AI には、毎回イチから伝えなければいけません。
+              <br className="hidden md:block" />
+              CACLI は全部覚えているから、一言で、その人のための推薦文や返信が出てきます。
             </p>
             <CtaButton dark />
             <p className="mt-4 text-xs text-gray-500">画面を見ながらのオンラインデモもご用意しています。</p>
           </div>
           <div className="mt-14 overflow-hidden rounded-2xl border border-sky-100 shadow-2xl">
             <Image
-              src="/cacli/shot-chat.jpg"
-              alt="CACLI の候補者画面。「一次面接は通過、最終面接に進めておいて」と伝えると、AI が選考を進める提案を出している"
-              width={1280}
-              height={728}
+              src="/cacli/shot-chat.png"
+              alt="CACLI の候補者画面。「ソラノクラウドのカスタマーサクセスに推薦文を書いて」と一言頼むだけで、AI が候補者の経歴と求人を踏まえた推薦文を書いている"
+              width={SHOT_W}
+              height={SHOT_H}
+              quality={SHOT_QUALITY}
               sizes="(min-width: 1152px) 1104px, 100vw"
               className="w-full h-auto"
               preload
@@ -219,8 +230,8 @@ export default function CacliPage() {
         <div className="max-w-6xl mx-auto px-6">
           <SectionTitle
             en="Problems"
-            ja="AI は使っている。でも、つぎはぎ。"
-            lead="AI に相談する画面と、候補者を管理する台帳が別々だと、結局コピーと貼り付けに追われます。"
+            ja="毎回、イチから伝えていませんか。"
+            lead="汎用の AI は賢くても、あなたの仕事の中身を知りません。頼むたびに、コピーと貼り付けと説明が始まります。"
           />
           <div className="grid md:grid-cols-3 gap-6">
             {PATCHWORK.map((p) => (
@@ -259,11 +270,10 @@ export default function CacliPage() {
             ))}
           </div>
           <Shot
-            src="/cacli/shot-materials.jpg"
-            alt="候補者とのやりとりを渡すと、AI が内容を読み取って提案を出している画面。右側には面談の録音と Meet の会話の録音のボタンがある"
-            caption="やりとりを渡すと、AI が読み取って提案。録音もこの画面から"
-            w={1280}
-            h={728}
+            src="/cacli/shot-materials.png"
+            alt="候補者の LINE を貼ると、AI が選考段階・面接予定・希望年収の変更を確認カードで提案している画面。右側には面談の録音の欄がある"
+            caption="LINE を貼ると、AI が読み取って提案。録音もこの画面から"
+            wide
           />
         </div>
       </section>
@@ -294,20 +304,16 @@ export default function CacliPage() {
               ))}
             </ul>
             <Shot
-              src="/cacli/shot-dashboard.jpg"
+              src="/cacli/shot-dashboard.png"
               alt="担当候補者・進行中の選考・今週の面接・選考パイプライン・今日の予定が1画面に並ぶ画面"
               caption="担当の候補者・選考・予定を、ひと目で"
-              w={1280}
-              h={728}
             />
           </div>
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <Shot
-              src="/cacli/shot-document.jpg"
-              alt="「推薦文を作って。顧客との関係づくりの実績を前に」と頼むと、AI が推薦文を下書きしている画面"
-              caption="頼むだけで、推薦文の下書き"
-              w={1280}
-              h={728}
+              src="/cacli/shot-document.png"
+              alt="推薦文を下書きした会話の横で、履歴書・職務経歴書を Word や PDF で出力できる書類の欄を開いている画面"
+              caption="推薦文の下書きから、履歴書・職務経歴書の出力まで"
             />
             <div>
               <h3 className="mb-4 text-2xl font-bold text-gray-900 leading-snug">書類は、話した中身から下書き。</h3>

@@ -161,7 +161,7 @@ export default function Home() {
               </div>
               <h3 className="text-xl font-bold text-gray-900 mb-3">CA向け AI エージェント CACLI</h3>
               <p className="text-gray-600 leading-relaxed text-sm mt-3">
-                話しかけるだけで、候補者管理が片づく。キャリアアドバイザーのための AI エージェント。相談も、候補者の記録も、書類づくりも、ひとつの会話で進みます。
+                ChatGPT は、あなたの候補者を知らない。CACLI は、候補者も応募先の企業も求人も覚えている、キャリアアドバイザーのための AI エージェント。毎回イチから説明しなくても、一言で書類や返信が出てきます。
               </p>
               {PUBLISHED_PAGES.cacli && (
                 <Link
