@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from "./site";
 // 問い合わせフォームの送信処理。内容を Slack（非公開チャンネル #hp問い合わせ）の Incoming Webhook に投稿する。
 // Webhook の URL は環境変数 SLACK_WEBHOOK_URL に入れる（Vercel の環境変数に登録。コードには書かない）。
 
-export type InquiryKind = "rpo" | "folia" | "general";
+export type InquiryKind = "rpo" | "cacli" | "general";
 
 export type InquiryState = {
   status: "idle" | "success" | "error";
@@ -42,8 +42,8 @@ const FORMS: Record<InquiryKind, { title: string; fields: FieldDef[] }> = {
       { name: "message", label: "ご相談内容", required: true, long: true },
     ],
   },
-  folia: {
-    title: "Folia 無料トライアル・デモ",
+  cacli: {
+    title: "CACLI 無料トライアル・デモ",
     fields: [
       { name: "company", label: "会社名", required: true },
       { name: "name", label: "お名前", required: true },
@@ -72,7 +72,7 @@ function escapeSlack(text: string): string {
 }
 
 function isInquiryKind(v: unknown): v is InquiryKind {
-  return v === "rpo" || v === "folia" || v === "general";
+  return v === "rpo" || v === "cacli" || v === "general";
 }
 
 export async function submitInquiry(_prev: InquiryState, formData: FormData): Promise<InquiryState> {
