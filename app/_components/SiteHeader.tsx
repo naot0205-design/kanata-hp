@@ -8,7 +8,7 @@ export type NavItem = { href: string; label: string; children?: { href: string; 
 /** Service の下にまとめる各サービスのページ */
 const SERVICE_PAGES = [
   ...(PUBLISHED_PAGES.rpo ? [{ href: "/rpo", label: "RPO（採用代行）" }] : []),
-  ...(PUBLISHED_PAGES.folia ? [{ href: "/folia", label: "Agent SaaS（Folia）" }] : []),
+  ...(PUBLISHED_PAGES.cacli ? [{ href: "/cacli", label: "AI Agent（CACLI）" }] : []),
 ];
 
 const NAV: NavItem[] = [

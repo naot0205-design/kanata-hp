@@ -39,7 +39,7 @@ const MEMBERS: Member[] = [
     name: "土元 直",
     romaji: "NAO TSUCHIMOTO",
     role: "共同創業者 兼 代表取締役CEO",
-    area: "経営・事業開発／Folia",
+    area: "経営・事業開発／CACLI",
     initial: "土",
     photo: "/about/tsuchimoto-4.jpg",
     bio: [
