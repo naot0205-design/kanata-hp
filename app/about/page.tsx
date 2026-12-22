@@ -41,7 +41,7 @@ const MEMBERS: Member[] = [
     role: "共同創業者 兼 代表取締役CEO",
     area: "経営・事業開発／Folia",
     initial: "土",
-    photo: "/about/tsuchimoto-3.jpg",
+    photo: "/about/tsuchimoto-4.jpg",
     bio: [
       "1997年生まれ。神奈川県横須賀市出身。",
       "大学卒業後、東証プライム上場 国内ベッドメーカーにて、営業・商品企画を経験。",
