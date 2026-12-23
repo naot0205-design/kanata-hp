@@ -29,9 +29,9 @@ const VALUES = [
 /**
  * サイトに表示しないメンバー（id を書く）。プロフィールと写真はこのファイルにそのまま残してあるので、
  * ここから id を消せばすぐ元通り表示される。
- * - takahashi：2026-12 に一時的に非表示
+ * 例：["takahashi"]
  */
-const HIDDEN_MEMBER_IDS = ["takahashi"];
+const HIDDEN_MEMBER_IDS: string[] = [];
 
 const MEMBERS: Member[] = [
   {
